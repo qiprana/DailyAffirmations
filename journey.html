@@ -19,12 +19,7 @@
 .journey-page .media-column .video-placeholder{height:300px!important;min-height:300px!important}
 .journey-page .spacious-words{height:300px!important;min-height:300px!important;padding:22px 24px!important;overflow:auto!important}
 .journey-page .spacious-words .daily-affirmation{font-size:clamp(1.16rem,1.35vw,1.5rem)!important;line-height:1.48!important}
-.journey-page .compact-ritual{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:10px!important}
 .journey-page .media-column,.journey-page .words-column{display:flex!important;flex-direction:column!important;min-width:0!important}
-.journey-page .meditation-under-video{margin-top:10px!important;grid-template-columns:1fr!important;gap:10px!important}
-.journey-page .meditation-timer{justify-content:flex-start!important}
-.journey-page .practice-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:10px!important}
-.journey-page .practice-steps div{min-height:82px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:10px 12px!important}
 @media(max-width:900px){
  .journey-page .journey-shell{grid-template-columns:1fr!important}
  .journey-page .day-rail{position:static!important;max-height:none!important;overflow:visible!important}
@@ -36,35 +31,7 @@
  .journey-page .media-column .video-placeholder,.journey-page .spacious-words{height:auto!important;min-height:220px!important}
 }
 </style>
-<style id="meditation-timer-and-steps-v2">
-/* Meditation controls are scoped to the Journey page so other Inner Divine pages are unchanged. */
-.journey-page .meditation-under-video{padding:16px 17px!important;border-radius:18px!important;background:rgba(185,155,99,.065)!important}
-.journey-page .meditation-timer-expanded{display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;align-items:center!important;gap:17px!important;width:100%!important;white-space:normal!important}
-.journey-page .meditation-clock-wrap{display:flex;justify-content:center;align-items:center;min-width:0}
-.journey-page .meditation-clock-ring{--timer-progress:0%;width:112px;height:112px;display:grid;place-items:center;flex:none;border-radius:50%;background:conic-gradient(var(--plum) var(--timer-progress),rgba(118,83,109,.13) 0);box-shadow:0 0 0 1px rgba(118,83,109,.08);transition:background .15s}
-.journey-page .meditation-clock-center{height:96px;width:96px;border-radius:50%;background:#faf5ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.journey-page .meditation-timer-expanded .timer-display{font:700 1.8rem/1.05 Arial,Helvetica,sans-serif!important;min-width:0!important;letter-spacing:-.04em;color:var(--plum-deep)!important;font-variant-numeric:tabular-nums}
-.journey-page .meditation-timer-state{font:600 .74rem/1.2 Arial,Helvetica,sans-serif;color:#776471}
-.journey-page .meditation-control-panel{display:flex;flex-direction:column;gap:11px;min-width:0}
-.journey-page .meditation-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.journey-page .meditation-actions button{padding:10px 14px!important;font:700 .86rem/1.15 Arial,Helvetica,sans-serif!important;min-height:41px}
-.journey-page .meditation-actions button:disabled{opacity:.45;cursor:not-allowed}
-.journey-page .meditation-options{display:flex;align-items:end;flex-wrap:wrap;gap:8px 11px}
-.journey-page .meditation-options label{display:flex;flex-direction:column;gap:5px;color:#685862;font:600 .75rem/1.3 Arial,Helvetica,sans-serif;min-width:135px}
-.journey-page .meditation-options select{width:100%;min-height:38px;max-width:200px;padding:7px 29px 7px 10px;border:1px solid #d3c3b7;border-radius:10px;background:#fffaf5;color:#453449;font:500 .82rem/1.3 Arial,Helvetica,sans-serif;cursor:pointer}
-.journey-page .meditation-options .meditation-test-sound{min-height:38px;padding:8px 11px!important;font:600 .8rem/1.2 Arial,Helvetica,sans-serif!important}
-.journey-page .meditation-audio-note{margin:0!important;color:#7b6975;font:400 .79rem/1.45 Arial,Helvetica,sans-serif;max-width:480px}
-.journey-page .meditation-audio-note[data-error="true"]{color:#a34d54}
-.journey-page .meditation-control-panel :is(button,select):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.journey-page .practice-steps{gap:10px!important}
-.journey-page .practice-steps>div{min-height:94px!important;padding:15px 17px!important;align-items:flex-start;border-radius:15px!important;background:rgba(118,83,109,.045)!important;border:1px solid rgba(118,83,109,.12)!important}
-.journey-page .practice-steps strong{display:block;color:var(--plum-deep);font:700 1rem/1.35 Arial,Helvetica,sans-serif!important;letter-spacing:.005em}
-.journey-page .practice-steps span{display:block;color:var(--ink);font:400 .93rem/1.5 Arial,Helvetica,sans-serif!important;margin-top:4px}
-.journey-page .practice-steps br{display:none}
-@media(max-width:1070px){.journey-page .meditation-timer-expanded{grid-template-columns:1fr!important;justify-items:start!important;gap:12px!important}.journey-page .meditation-clock-wrap{justify-content:flex-start}}
-@media(max-width:760px){.journey-page .meditation-timer-expanded{grid-template-columns:110px minmax(0,1fr)!important;gap:14px!important}.journey-page .meditation-options label{min-width:125px}.journey-page .meditation-clock-ring{width:106px;height:106px}.journey-page .meditation-clock-center{width:90px;height:90px}}
-@media(max-width:560px){.journey-page .meditation-timer-expanded{grid-template-columns:1fr!important;justify-items:stretch!important}.journey-page .meditation-clock-wrap{justify-content:flex-start}.journey-page .meditation-actions button{flex:1 1 auto}.journey-page .meditation-options label{flex:1 1 130px}.journey-page .practice-steps>div{min-height:78px!important}}
-</style>
+
 
 <style id="core-video-final-v2">
 .journey-page .daily-core-video-shell{display:flex;flex-direction:column;gap:10px}
@@ -91,7 +58,7 @@
     <div>
       <p class="page-kicker">Your 30 days</p>
       <h2>30-Day Divine Alignment</h2>
-      <p class="intro">Your progress is saved only in this browser. No login or account is required.</p>
+      <p class="intro">Your 30-day affirmation practice. Progress is saved only in this browser.</p>
     </div>
     <div class="stats-row">
       <div class="stat-card"><strong id="completedCount">0</strong><span>days complete</span></div>
@@ -130,47 +97,7 @@
         <div class="media-column">
           <div id="videoArea"></div>
 
-          <div class="meditation-card meditation-under-video">
-            <div class="meditation-copy">
-              <p class="words-kicker">2-Minute Inner Pause</p>
-            </div>
-            <div class="meditation-timer meditation-timer-expanded" id="meditationControls">
-              <div class="meditation-clock-wrap">
-                <div class="meditation-clock-ring" id="meditationRing" role="progressbar" aria-label="Meditation progress" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0">
-                  <div class="meditation-clock-center">
-                    <span class="timer-display" id="timerDisplay" role="timer">2:00</span>
-                    <span class="meditation-timer-state" id="timerStatus" aria-live="polite">Ready</span>
-                  </div>
-                </div>
-              </div>
-              <div class="meditation-control-panel">
-                <div class="meditation-actions" role="group" aria-label="Meditation timer actions">
-                  <button class="primary-btn" id="meditateBtn" type="button">Start meditation</button>
-                  <button class="secondary-btn" id="meditationStopBtn" type="button" disabled>Stop</button>
-                  <button class="secondary-btn" id="meditationResetBtn" type="button">Reset</button>
-                </div>
-                <div class="meditation-options">
-                  <label for="meditationDuration">Duration
-                    <select id="meditationDuration">
-                      <option value="120" selected>2 minutes</option>
-                      <option value="180">3 minutes</option>
-                      <option value="300">5 minutes</option>
-                    </select>
-                  </label>
-                  <label for="meditationSound">When time ends
-                    <select id="meditationSound">
-                      <option value="chimes">3 gentle chimes</option>
-                      <option value="bowl" selected>Soft singing bowl</option>
-                      <option value="bell">Single soft bell</option>
-                      <option value="silent">Silent</option>
-                    </select>
-                  </label>
-                  <button class="secondary-btn meditation-test-sound" id="meditationPreviewSound" type="button">♫ Test sound</button>
-                </div>
-                <p class="meditation-audio-note" id="meditationAudioNote">Close your eyes. A soft singing-bowl tone will signal the end. Keep your device volume on.</p>
-              </div>
-            </div>
-          </div>
+
         </div>
 
         <div class="words-column">
@@ -180,24 +107,10 @@
             <p class="words-note">Read slowly. Pause between phrases. Let the words stay with you through the day.</p>
           </div>
 
-          <div class="ritual compact-ritual practice-steps">
-            <div><strong>1 · Arrive</strong><br><span>Take three easy breaths.</span></div>
-            <div><strong>2 · Receive</strong><br><span>Read or listen slowly.</span></div>
-            <div><strong>3 · Meditate</strong><br><span>Rest with the intention for 2 minutes.</span></div>
-            <div><strong>4 · Live</strong><br><span>Carry one quality into your day.</span></div>
-          </div>
+
         </div>
       </div>
 
-      <div class="reflection-card reflection-wide">
-        <p class="page-kicker">A tiny reflection</p>
-        <label for="reflection">What do I want to remember from this affirmation?</label>
-        <textarea id="reflection" rows="4" placeholder="Write a sentence for yourself…"></textarea>
-        <div class="reflection-actions">
-          <button class="secondary-btn" id="saveReflection" type="button">Save reflection</button>
-          <span class="save-status" id="saveStatus" aria-live="polite"></span>
-        </div>
-      </div>
 
       <p class="privacy-note">Completion is stored locally on this device. Clearing browser storage will clear the tracker.</p>
     </div>
@@ -342,13 +255,11 @@ function renderVideo(day){
 }
 function renderDay(){
   stopDailyCore();
-  resetMeditationSession();
   const d=DAYS[selectedDay-1];
   document.getElementById("dayLabel").textContent="Day "+d.day+" of 30";
   document.getElementById("dayTitle").textContent=d.title;
   document.getElementById("sourceTitle").textContent="From: "+d.sourceTitle;
   document.getElementById("dayAffirmation").textContent=d.affirmation;
-  document.getElementById("reflection").value=state.reflections[d.day]||"";
   const btn=document.getElementById("completeBtn");
   btn.textContent=state.completed[d.day]?"Completed ✓":"Mark today complete";
   btn.classList.toggle("completed",!!state.completed[d.day]);
@@ -362,198 +273,6 @@ document.getElementById("completeBtn").onclick=()=>{
   saveState(); render();
 };
 document.getElementById("nextBtn").onclick=()=>{ if(selectedDay<30){selectedDay++;state.selectedDay=selectedDay;saveState();render();} };
-document.getElementById("saveReflection").onclick=()=>{
-  state.reflections[selectedDay]=document.getElementById("reflection").value.trim();
-  saveState();
-  const s=document.getElementById("saveStatus"); s.textContent="Saved"; setTimeout(()=>s.textContent="",1300);
-};
-// Keep meditation preferences separate from the existing 30-day progress and reflections.
-const meditationPreferencesKey="inner-divine-meditation-preferences-v2";
-let meditationLength=120,meditationRemaining=120,meditationEndsAt=0,meditationInterval=null;
-let meditationMode="idle",meditationAudioContext=null,meditationAudioNodes=[],meditationWakeLock=null;
-const meditationDurationSelect=document.getElementById("meditationDuration");
-const meditationSoundSelect=document.getElementById("meditationSound");
-try{
-  const preferences=JSON.parse(localStorage.getItem(meditationPreferencesKey)||"{}");
-  if([120,180,300].includes(preferences.duration))meditationDurationSelect.value=String(preferences.duration);
-  if(["chimes","bowl","bell","silent"].includes(preferences.sound))meditationSoundSelect.value=preferences.sound;
-  else if(preferences.sound==="voice")meditationSoundSelect.value="bowl"; // Migrate old spoken alerts to the gentle nonverbal tone.
-}catch(e){}
-meditationLength=Number(meditationDurationSelect.value);
-meditationRemaining=meditationLength;
-function saveMeditationPreferences(){
-  try{localStorage.setItem(meditationPreferencesKey,JSON.stringify({duration:meditationLength,sound:meditationSoundSelect.value}));}catch(e){}
-}
-function formatMeditationTime(seconds){
-  return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
-}
-function showMeditationNote(message,isError=false){
-  const note=document.getElementById("meditationAudioNote");
-  note.textContent=message;
-  note.dataset.error=String(isError);
-}
-function updateMeditationDisplay(){
-  const current=Math.max(0,Math.ceil(meditationRemaining));
-  document.getElementById("timerDisplay").textContent=formatMeditationTime(current);
-  const ring=document.getElementById("meditationRing");
-  ring.style.setProperty("--timer-progress",(100*(1-Math.max(0,meditationRemaining)/meditationLength)).toFixed(1)+"%");
-  ring.setAttribute("aria-valuemax",String(meditationLength));
-  ring.setAttribute("aria-valuenow",String(Math.round(Math.max(0,meditationLength-meditationRemaining))));
-  document.getElementById("timerStatus").textContent={
-    idle:"Ready",running:"Meditating",paused:"Paused",stopped:"Stopped",complete:"Complete"
-  }[meditationMode];
-  const start=document.getElementById("meditateBtn");
-  start.textContent={idle:"Start meditation",running:"Pause",paused:"Resume",stopped:"Start again",complete:"Meditate again"}[meditationMode];
-  document.getElementById("meditationStopBtn").disabled=!["running","paused"].includes(meditationMode);
-  meditationDurationSelect.disabled=["running","paused"].includes(meditationMode);
-}
-function stopMeditationClock(){
-  if(meditationInterval!==null){clearInterval(meditationInterval);meditationInterval=null;}
-}
-function releaseMeditationWakeLock(){
-  const held=meditationWakeLock;
-  meditationWakeLock=null;
-  if(held&&typeof held.release==="function")held.release().catch(()=>{});
-}
-function requestMeditationWakeLock(){
-  if(typeof navigator==="undefined"||!navigator.wakeLock||!navigator.wakeLock.request)return;
-  navigator.wakeLock.request("screen").then(lock=>{
-    if(meditationMode==="running")meditationWakeLock=lock;
-    else lock.release().catch(()=>{});
-  }).catch(()=>{});
-}
-function ensureMeditationAudio(){
-  if(meditationSoundSelect.value==="silent")return null;
-  if(!meditationAudioContext){
-    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    if(!AudioContextClass)return null;
-    try{meditationAudioContext=new AudioContextClass();}catch(e){return null;}
-  }
-  if(meditationAudioContext.state==="suspended")meditationAudioContext.resume().catch(()=>{});
-  return meditationAudioContext;
-}
-function stopMeditationSound(){
-  for(const node of meditationAudioNodes){try{node.stop();}catch(e){}}
-  meditationAudioNodes=[];
-}
-function meditationTone(ctx,frequency,at,duration,volume){
-  const oscillator=ctx.createOscillator(),gain=ctx.createGain();
-  oscillator.type="sine";
-  oscillator.frequency.setValueAtTime(frequency,at);
-  gain.gain.setValueAtTime(0.0001,at);
-  gain.gain.exponentialRampToValueAtTime(volume,at+0.14);
-  gain.gain.exponentialRampToValueAtTime(0.0001,at+duration);
-  oscillator.connect(gain);gain.connect(ctx.destination);
-  oscillator.start(at);oscillator.stop(at+duration+0.04);
-  meditationAudioNodes.push(oscillator);
-  oscillator.onended=()=>{meditationAudioNodes=meditationAudioNodes.filter(x=>x!==oscillator);oscillator.disconnect();gain.disconnect();};
-}
-function playMeditationSound(){
-  stopMeditationSound();
-  const choice=meditationSoundSelect.value;
-  if(choice==="silent")return;
-  const ctx=ensureMeditationAudio();
-  if(!ctx){
-    showMeditationNote("This browser cannot play the ending tone. Try another browser or device.",true);
-    return;
-  }
-  const now=ctx.currentTime+0.045;
-  // All endings use quiet sine tones and a gradual fade-in; no sudden spoken announcement.
-  if(choice==="bowl"){
-    meditationTone(ctx,196,now,3.4,0.052);
-    meditationTone(ctx,293.66,now,2.9,0.014);
-    meditationTone(ctx,392,now,2.4,0.008);
-  }else if(choice==="bell"){
-    meditationTone(ctx,392,now,2.6,0.040);
-    meditationTone(ctx,784,now,1.8,0.007);
-  }else{
-    [392,493.88,587.33].forEach((hz,i)=>{
-      const at=now+i*0.95;
-      meditationTone(ctx,hz,at,1.7,0.046);
-      meditationTone(ctx,hz*2,at,1.1,0.007);
-    });
-  }
-}
-function updateMeditationSoundNote(){
-  const descriptions={
-    chimes:"Close your eyes. Three gentle chimes will signal the end. Keep your device volume on.",
-    bowl:"Close your eyes. A soft singing-bowl tone will signal the end. Keep your device volume on.",
-    bell:"One soft bell will signal the end without interrupting your quiet.",
-    silent:"Silent mode: watch the timer to know when your meditation ends."
-  };
-  showMeditationNote(descriptions[meditationSoundSelect.value]);
-}
-function resetMeditationSession(){
-  stopMeditationClock();
-  stopMeditationSound();
-  releaseMeditationWakeLock();
-  meditationMode="idle";
-  meditationLength=Number(meditationDurationSelect.value)||120;
-  meditationRemaining=meditationLength;
-  meditationEndsAt=0;
-  updateMeditationDisplay();
-  updateMeditationSoundNote();
-}
-function finishMeditationSession(){
-  if(meditationMode!=="running")return;
-  stopMeditationClock();
-  releaseMeditationWakeLock();
-  meditationRemaining=0;
-  meditationMode="complete";
-  updateMeditationDisplay();
-  showMeditationNote(meditationSoundSelect.value==="silent"?"Meditation complete.":"Meditation complete. Take your time returning.");
-  playMeditationSound();
-}
-function meditationTick(){
-  if(meditationMode!=="running")return;
-  const ms=Math.max(0,meditationEndsAt-Date.now());
-  meditationRemaining=ms/1000;
-  if(ms===0)finishMeditationSession();
-  else updateMeditationDisplay();
-}
-function startMeditationSession(){
-  if(meditationMode==="running"){
-    meditationTick();
-    if(meditationMode!=="running")return;
-    stopMeditationClock();
-    meditationRemaining=Math.max(0,(meditationEndsAt-Date.now())/1000);
-    meditationMode="paused";
-    releaseMeditationWakeLock();
-    updateMeditationDisplay();
-    return;
-  }
-  if(meditationMode!=="paused")meditationRemaining=meditationLength;
-  stopMeditationSound();
-  ensureMeditationAudio(); // Unlocked by the user's Start gesture for the eventual ending chimes.
-  meditationMode="running";
-  meditationEndsAt=Date.now()+meditationRemaining*1000;
-  requestMeditationWakeLock();
-  updateMeditationDisplay();
-  stopMeditationClock();
-  meditationInterval=setInterval(meditationTick,200);
-}
-document.getElementById("meditateBtn").addEventListener("click",startMeditationSession);
-document.getElementById("meditationStopBtn").addEventListener("click",()=>{
-  if(!["running","paused"].includes(meditationMode))return;
-  meditationTick();
-  stopMeditationClock();releaseMeditationWakeLock();stopMeditationSound();
-  meditationMode="stopped";
-  updateMeditationDisplay();
-});
-document.getElementById("meditationResetBtn").addEventListener("click",resetMeditationSession);
-document.getElementById("meditationPreviewSound").addEventListener("click",()=>{
-  if(meditationSoundSelect.value==="silent"){
-    showMeditationNote("Choose a sound above to hear a preview.");
-    return;
-  }
-  playMeditationSound();
-});
-meditationDurationSelect.addEventListener("change",()=>{meditationLength=Number(meditationDurationSelect.value);saveMeditationPreferences();resetMeditationSession();});
-meditationSoundSelect.addEventListener("change",()=>{stopMeditationSound();saveMeditationPreferences();updateMeditationSoundNote();});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)meditationTick();});
-updateMeditationDisplay();
-updateMeditationSoundNote();
-
 document.getElementById("reshuffleBtn").onclick=()=>{
   if(confirm("Reshuffle the 30-day order? Your completion and reflections will be cleared so they stay matched to the correct days.")){
     state={completed:{},reflections:{},selectedDay:1,sequence:shuffledSequence()};
@@ -570,5 +289,5 @@ document.getElementById("resetBtn").onclick=()=>{
 };
 render();
 </script>
-<!-- pages-build: 2026-11-20-core-posters-repeat-v4 -->
+<!-- pages-build: 2026-12-01-focus-affirmations -->
 </body></html>
