@@ -323,7 +323,7 @@ body .site-nav .brand{margin-right:auto;border:0}
  #corePracticeGuide .core-guide-steps{gap:5px 7px;font-size:.84rem}
  #corePracticeGuide .core-guide-steps strong{flex-basis:100%;margin-right:0}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="affirmations-extras.css?v=20261201-custom1"></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a><a href="why-affirmations.html">Why Affirmations?</a>
@@ -360,6 +360,23 @@ body .site-nav .brand{margin-right:auto;border:0}
 <p class="page-kicker">Shared custom set</p>
 <h2>Custom Affirmation Library</h2>
 <p class="intro">These are the custom affirmations already shared in this practice. Together with the seven Core Affirmations, they form the 17-affirmation source pool used by the 30-Day Divine Alignment.</p>
+<section class="custom-practice" id="customPlayer" aria-label="Custom affirmation practice player">
+  <div class="custom-stage">
+    <button id="customFullscreen" type="button" class="custom-fullscreen" title="Full screen" aria-label="Full screen">⛶</button>
+    <p class="custom-kicker" id="customKicker">Custom Affirmation 8</p>
+    <h3 id="customStageTitle">Connected to the Divine</h3>
+    <p class="custom-stage-words" id="customStageWords">With your love and grace, I am aware that I am a pure, loving, calm, peaceful, powerful soul always connected to the divine.</p>
+    <div class="custom-progress" role="presentation"><span id="customProgress"></span></div>
+    <p id="customStatus" class="custom-status" aria-live="polite">Ready for your practice.</p>
+  </div>
+  <div class="custom-controls">
+    <div class="custom-control"><label for="customAffirmation">Choose affirmation</label><select id="customAffirmation"><option value="all">All ten custom affirmations</option></select></div>
+    <div class="custom-control"><label for="customRepeat">Repeat</label><select id="customRepeat"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option><option value="5">5 times</option><option value="7">7 times</option><option value="loop">Loop</option></select></div>
+    <div class="custom-control"><label for="customVoice">Playback</label><select id="customVoice"><option value="speech">Browser voice</option><option value="read">Read silently</option></select></div>
+  </div>
+  <div class="custom-buttons"><button id="customPlay" type="button">▶ Begin Practice</button><button id="customStop" type="button" disabled>■ Stop</button></div>
+  <p class="custom-player-note">Custom recordings are not available yet. Spoken playback uses your device's built-in voice; choose “Read silently” to practice without audio.</p>
+</section>
 <div class="grid-2"><article class="card"><span class="core-number">8</span><h3>Connected to the Divine</h3><p>With your love and grace, I am aware that I am a pure, loving, calm, peaceful, powerful soul always connected to the divine.</p></article><article class="card"><span class="core-number">9</span><h3>Surrounded by Loving Souls</h3><p>I am grateful to you for surrounding me with very kind, caring, and loving souls.</p></article><article class="card"><span class="core-number">10</span><h3>Inner Connection &amp; Serenity</h3><p>As I engage more with God loving people, I feel more connected with my inner self, and more aware of the serenity and divinity of those around me.</p></article><article class="card"><span class="core-number">11</span><h3>Love, Dignity &amp; Respect</h3><p>I am grateful to you for making me respond to everyone with love, dignity, and respect.</p></article><article class="card"><span class="core-number">12</span><h3>Healthy Relationships</h3><p>I am grateful to you for making me physically and mentally healthy and all my relations are mutually loving and respectful.</p></article><article class="card"><span class="core-number">13</span><h3>Radiating Love</h3><p>I radiate love and blessings to everyone I think of or interact with.</p></article><article class="card"><span class="core-number">14</span><h3>Recognising Virtues &amp; Joy</h3><p>I am grateful for your giving me the insight to recognise the virtues in those around me, and share with them how I think of them; I feel very joyful.</p></article><article class="card"><span class="core-number">15</span><h3>Joy Through Connection</h3><p>Connecting with people and learning something from each other also enhances my happiness.</p></article><article class="card"><span class="core-number">16</span><h3>Healthy Body, Creative Mind</h3><p>I am grateful to you for bestowing upon me the gift of a healthy resilient human body, a constructive creative loving mind.</p></article><article class="card"><span class="core-number">17</span><h3>Restful Sleep</h3><p>I am grateful to you for bestowing upon me the gift of restful, rejuvenating sleep every night so that I can wake up well rested, calm, and vibrant every morning to enjoy the experiences of your magnificent creation.</p></article></div>
 </section>
 </div>
@@ -452,4 +469,4 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
   document.addEventListener('fullscreenchange',sync);
   document.addEventListener('webkitfullscreenchange',sync);
 })();
-</script></body></html>
+</script><script src="custom-practice-player.js?v=20261201-custom1" defer></script></body></html>
