@@ -141,6 +141,74 @@ body .site-nav .brand{margin-right:auto;border:0}
 #affirmationTabs.mode-switch>button:focus-visible{outline:2px solid #bf9648;outline-offset:3px}
 #customSection .section{padding-top:16px}
 @media(max-width:700px){#affirmationTabs.mode-switch{flex-wrap:nowrap;gap:22px;overflow-x:auto;scrollbar-width:thin;padding:0 2px 2px;margin:2px 0 19px}#affirmationTabs.mode-switch>button{font-size:.95rem;white-space:nowrap;padding:10px 1px 8px}}
+</style><style id="innerdivine-practice-layout-v3">
+/* Centered custom library introduction; match the Core and Custom grids. */
+#customSection>.section>.page-kicker,
+#customSection>.section>h2{text-align:center}
+#customSection>.section>.intro{max-width:1000px;text-align:center;margin:0 auto 30px;line-height:1.65}
+.core-cards-section .grid-2,
+#customSection .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.core-cards-section .card,
+#customSection .card{min-height:100%;padding:24px 25px;border-radius:19px;background:#fffaf4;border:1px solid #ecdacf}
+.core-cards-section .card:nth-child(4n + 2),
+#customSection .card:nth-child(4n + 2){background:#fbf0f5}
+.core-cards-section .card:nth-child(4n + 3),
+#customSection .card:nth-child(4n + 3){background:#f7f5e9}
+.core-cards-section .card h3,
+#customSection .card h3{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.35rem;line-height:1.23;margin:0 0 10px}
+.core-cards-section .card p,
+#customSection .card p{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.58}
+.core-cards-section .core-number,
+#customSection .core-number{font-size:.95rem}
+/* Compact practice player. Do not zoom the iframe or change the original player. */
+.experience-player-shell{max-width:1100px;width:100%;margin:0 auto 4px}
+.experience-player-shell .player-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4px 11px;font:500 1rem/1.3 Georgia,"Times New Roman",serif;color:#76536d}
+.experience-player-shell .player-fullscreen{flex:none;background:#fffaf5;border:1px solid #cdb9c6;border-radius:999px;color:#62435c;padding:9px 17px;cursor:pointer;font:600 .91rem/1.3 Georgia,"Times New Roman",serif}
+.experience-player-shell .player-fullscreen:hover{background:#f5e9ef;border-color:#ae8ba2}
+.experience-player-shell .player-fullscreen:focus-visible{outline:3px solid #bf9648;outline-offset:3px}
+.experience-player-shell .experience-embed{width:100%;max-width:100%;border-radius:16px;overflow:hidden;background:#0e1523}
+#corePlayerShell .experience-embed iframe,
+#journeyPlayerShell .experience-embed iframe{display:block;width:100%;height:clamp(420px,53vh,550px);min-height:0;border:0;border-radius:16px;zoom:normal;background:#0e1523}
+.journey-original-player{margin-top:10px}
+.journey-unified .affirmation-words{margin:8px 0 17px;padding:17px 23px;border-left:3px solid #cba14d;background:#fffaf5}
+.journey-unified .affirmation-words strong{display:block;color:#76536d;font-size:1.08rem;font-style:italic}
+.journey-unified .affirmation-words p{font-size:1.1rem;line-height:1.6}
+.journey-unified,
+.journey-unified .day-rail h3,
+.journey-unified .day-grid button,
+.journey-unified .day-header p,
+.journey-unified .day-header button,
+.journey-unified .day-bottom button,
+.journey-unified .day-rail-controls button,
+.journey-unified .day-count,
+.journey-unified .journey-player-help,
+.journey-unified .affirmation-words{font-family:Georgia,"Times New Roman",serif}
+.journey-unified .day-grid button{font-size:.95rem}
+.journey-unified .day-count,.journey-unified .day-header p{font-size:.96rem}
+.journey-unified .day-header button,.journey-unified .day-bottom button,.journey-unified .day-rail-controls button{font-size:.96rem}
+.journey-original-player .journey-player-help{font-family:Georgia,"Times New Roman",serif;font-size:.88rem;line-height:1.5}
+/* Full screen shows the entire original player area and its settings. */
+.experience-player-shell:fullscreen,
+.experience-player-shell:-webkit-full-screen{display:flex;flex-direction:column;width:100vw;height:100vh;max-width:none;max-height:none;padding:12px;background:#0e1523;border-radius:0}
+.experience-player-shell:fullscreen .player-toolbar,
+.experience-player-shell:-webkit-full-screen .player-toolbar{color:#f3e2c8;padding:3px 12px 12px}
+.experience-player-shell:fullscreen .player-fullscreen,
+.experience-player-shell:-webkit-full-screen .player-fullscreen{background:#faf2e9;color:#5d4056}
+.experience-player-shell:fullscreen .experience-embed,
+.experience-player-shell:-webkit-full-screen .experience-embed{flex:1;min-height:0;max-height:none;border-radius:0}
+.experience-player-shell:fullscreen .experience-embed iframe,
+.experience-player-shell:-webkit-full-screen .experience-embed iframe{height:100%!important;min-height:0!important;max-height:none!important;border-radius:0!important}
+@media(max-width:700px){
+ .core-cards-section .grid-2,#customSection .grid-2{grid-template-columns:1fr;gap:14px}
+ .core-cards-section .card,#customSection .card{padding:20px}
+ .core-cards-section .card h3,#customSection .card h3{font-size:1.2rem}
+ #customSection>.section>.intro{margin-bottom:22px}
+ .experience-player-shell .player-toolbar{font-size:.9rem}
+ .experience-player-shell .player-fullscreen{font-size:.86rem;padding:8px 12px}
+ #corePlayerShell .experience-embed iframe,
+ #journeyPlayerShell .experience-embed iframe{height:min(58vh,490px);min-height:360px}
+ .journey-unified .affirmation-words{padding:14px 17px}
+}
 </style></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -148,11 +216,11 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a href="affirmations.html" class="active" aria-current="page">Affirmation Practice</a>
 <a href="custom-affirmations.html">Customize Affirmations</a></nav>
 <header class="hero"><h1>Affirmation Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A daily rhythm through the Core Affirmations and your 30-day journey.</p></header>
-<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Core Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button></div><section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="journey-original-player"><div class="experience-embed" aria-label="Original affirmation practice player"><iframe id="journeyExperience" src="affirmations-experience.html" title="Original affirmation practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="journey-player-help">This is the original Core practice player. The selected day changes your reading and completion tracking; player audio remains the Core practice until individual-day playback is connected.</p></div><div class="practice-layout journey-legacy-player" hidden><div class="video-wrap"><video id="journeyVideo" playsinline preload="metadata" controls aria-label="Daily affirmation video"></video><div id="journeyMissing" class="missing-video" hidden>Video is not available for this affirmation yet. The words are shown below.</div><p class="video-note" id="journeyVideoNote"></p></div><aside class="practice-panel" aria-label="30-day affirmation player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div><div class="action-row"><button id="journeyPlay" type="button">▶ Begin Practice</button><button id="journeyStop" type="button" disabled>■ Stop</button><button id="journeyFull" type="button">⛶ Full Screen</button></div><div class="player-controls"><label for="journeyRepeat">Repeat affirmation</label><select id="journeyRepeat"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="loop">Loop continuously</option></select></div><details class="player-settings"><summary>⚙ Practice Settings</summary><div class="settings-body"><div class="setting-label"><label for="journeySilence"><span>Silence between repetitions: <output id="journeySilenceValue">0 seconds</output></span></label><div class="slider-line"><input id="journeySilence" type="range" min="0" max="20" step="1" value="0"></div></div><div class="setting-label"><label for="journeyVolume"><span>Playback volume: <output id="journeyVolumeValue">100%</output></span></label><div class="slider-line"><input id="journeyVolume" type="range" min="0" max="100" value="100"></div></div></div></details><p class="play-status" id="journeyStatus" role="status" aria-live="polite">Ready for your daily practice.</p></aside></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
+<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Core Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button></div><section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div class="journey-original-player"><div class="experience-player-shell" id="journeyPlayerShell"><div class="player-toolbar"><span>30-Day Practice Player</span><button type="button" class="player-fullscreen" data-target="journeyPlayerShell" aria-label="Show 30-day player in full screen">⛶ Full Screen</button></div><div class="experience-embed" aria-label="Original affirmation practice player"><iframe id="journeyExperience" src="affirmations-experience.html" title="Original affirmation practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="journey-player-help">This is the original Core practice player. The selected day changes your reading and completion tracking; player audio remains the Core practice until individual-day playback is connected.</p></div><div class="practice-layout journey-legacy-player" hidden><div class="video-wrap"><video id="journeyVideo" playsinline preload="metadata" controls aria-label="Daily affirmation video"></video><div id="journeyMissing" class="missing-video" hidden>Video is not available for this affirmation yet. The words are shown below.</div><p class="video-note" id="journeyVideoNote"></p></div><aside class="practice-panel" aria-label="30-day affirmation player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div><div class="action-row"><button id="journeyPlay" type="button">▶ Begin Practice</button><button id="journeyStop" type="button" disabled>■ Stop</button><button id="journeyFull" type="button">⛶ Full Screen</button></div><div class="player-controls"><label for="journeyRepeat">Repeat affirmation</label><select id="journeyRepeat"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="loop">Loop continuously</option></select></div><details class="player-settings"><summary>⚙ Practice Settings</summary><div class="settings-body"><div class="setting-label"><label for="journeySilence"><span>Silence between repetitions: <output id="journeySilenceValue">0 seconds</output></span></label><div class="slider-line"><input id="journeySilence" type="range" min="0" max="20" step="1" value="0"></div></div><div class="setting-label"><label for="journeyVolume"><span>Playback volume: <output id="journeyVolumeValue">100%</output></span></label><div class="slider-line"><input id="journeyVolume" type="range" min="0" max="100" value="100"></div></div></div></details><p class="play-status" id="journeyStatus" role="status" aria-live="polite">Ready for your daily practice.</p></aside></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Daily Morning Affirmations</h2>
 <p class="document-invitation">I start my day with the following affirmations. I do this before I get out of bed.</p>
-<div class="experience-embed" aria-label="Original Affirmations Experience player"><iframe src="affirmations-experience.html" title="Affirmations Experience — original interactive practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager"></iframe></div>
+<div class="experience-player-shell" id="corePlayerShell"><div class="player-toolbar"><span>Core Practice Player</span><button type="button" class="player-fullscreen" data-target="corePlayerShell" aria-label="Show Core player in full screen">⛶ Full Screen</button></div><div class="experience-embed" aria-label="Original Affirmations Experience player"><iframe src="affirmations-experience.html" title="Affirmations Experience — original interactive practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager"></iframe></div></div>
 <div class="practice-layout"><div class="video-wrap"><video id="coreAllVideo" playsinline preload="metadata" controls poster="videos/posters/core_continuous_clean_v2.jpg?v=df270a9" src="videos/core_continuous_clean_v2.mp4?v=df270a9" aria-label="Continuous Core Affirmations with synchronized spoken words"></video><p class="video-note">The complete continuous Core recording with synchronized words and its original background music.</p></div>
 <aside class="practice-panel" aria-label="Daily practice player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div>
 <div class="action-row"><button id="coreAllPlay" type="button">▶ Begin Practice</button><button id="coreAllStop" type="button" disabled>■ Stop</button><button id="coreFullScreen" type="button">⛶ Full Screen</button></div>
@@ -229,5 +297,36 @@ $('journeyReset').addEventListener('click',()=>{if(confirm('Reset your 30-day jo
 $('journeyShuffle').addEventListener('click',()=>{if(confirm('Reshuffle your 30 days? Existing completion and reflection history will be reset.')){state={completed:{},reflections:{},selectedDay:1,sequence:shuffle()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
 window.addEventListener('hashchange',()=>mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':'core',false));
 render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':'core',false);
+})();
+</script><script id="innerdivine-player-fullscreen">
+(function(){
+  document.querySelectorAll('.player-fullscreen').forEach(function(button){
+    button.addEventListener('click', function(){
+      const shell=document.getElementById(button.dataset.target);
+      if(!shell) return;
+      if(document.fullscreenElement===shell || document.webkitFullscreenElement===shell){
+        const leave=document.exitFullscreen || document.webkitExitFullscreen;
+        if(leave) Promise.resolve(leave.call(document)).catch(function(){});
+        return;
+      }
+      const enter=shell.requestFullscreen || shell.webkitRequestFullscreen;
+      if(enter){
+        try{Promise.resolve(enter.call(shell)).catch(function(){button.textContent='Full Screen unavailable';});}
+        catch(err){button.textContent='Full Screen unavailable';}
+      }else{
+        button.textContent='Full Screen unavailable';
+      }
+    });
+  });
+  function sync(){
+    const current=document.fullscreenElement || document.webkitFullscreenElement;
+    document.querySelectorAll('.player-fullscreen').forEach(function(button){
+      const selected=document.getElementById(button.dataset.target)===current;
+      button.textContent=selected?'✕ Exit Full Screen':'⛶ Full Screen';
+      button.setAttribute('aria-label',selected?'Exit full screen':'Open practice player in full screen');
+    });
+  }
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
 })();
 </script></body></html>
