@@ -81,7 +81,7 @@ body .site-nav{justify-content:center;gap:8px;padding:12px 14px;background:rgba(
 body .site-nav a:not(.brand){padding:10px 16px;border:1px solid #cdbdb1;border-radius:999px;background:#fffaf5;color:#5d4056;font:700 .84rem/1.2 Arial,Helvetica,sans-serif}
 body .site-nav a:not(.brand):hover,body .site-nav a:not(.brand).active{background:#76536d;color:#fff;border-color:#76536d}
 body .site-nav .brand{margin-right:auto;border:0}
-.mode-switch{display:flex;gap:8px;padding:6px;border:1px solid #e0d0c6;border-radius:18px;background:#f8f1ec;margin:6px 0 22px}
+.mode-switch{display:flex;gap:8px;padding:6px;border:1px solid #e0d0c6;border-radius:18px;background:rgba(248,241,236,.98);margin:6px 0 22px;position:sticky;top:72px;z-index:39;box-shadow:0 4px 12px rgba(85,60,76,.08)}
 .mode-switch button{flex:1;padding:13px 18px;border:0;border-radius:13px;background:transparent;color:#76536d;cursor:pointer;font:700 1rem Arial,sans-serif}
 .mode-switch button[aria-selected="true"]{background:#76536d;color:white}
 .journey-unified{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start;margin:0 0 22px}
@@ -110,7 +110,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 .journey-unified .practice-layout{grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr)}
 [hidden]{display:none!important}
 @media(max-width:1000px){.journey-unified{grid-template-columns:1fr}.journey-unified .day-rail{position:static;max-height:none}.journey-unified .day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.journey-unified .day-rail h3{margin-bottom:12px}}
-@media(max-width:650px){body .site-nav .brand{display:none}.journey-unified .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-switch button{padding:11px 6px;font-size:.85rem}.journey-unified .day-header{flex-direction:column}.journey-unified .affirmation-words{padding:14px}.journey-unified .day-grid button{font-size:.75rem}}
+@media(max-width:650px){body .site-nav .brand{display:flex;flex:0 0 auto;font-size:.76rem;gap:5px;margin-right:8px}body .site-nav .brand-mark{font-size:1.35rem}body .site-nav .brand small{font-size:.62rem}body .site-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.mode-switch{top:62px}.journey-unified .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-switch button{padding:11px 6px;font-size:.85rem}.journey-unified .day-header{flex-direction:column}.journey-unified .affirmation-words{padding:14px}.journey-unified .day-grid button{font-size:.75rem}}
 /* The 30-day player follows the same cream, lavender and gold visual language as Core. */
 .journey-unified .day-content{padding:20px;background:linear-gradient(125deg,#fff5e9,#fffaf5 45%,#f8efec);border:1px solid #e2cfb8;border-radius:24px}
 .journey-unified .practice-panel{background:linear-gradient(145deg,#fff9fa,#f5e9eb);box-shadow:0 6px 20px #55334a12}
@@ -338,7 +338,11 @@ body .site-nav .brand{margin-right:auto;border:0}
   color:#5d4056;
 }
 #customSection>.section>h2{text-align:center;margin:0 auto 15px}
-#journeySection .day-header h2{margin:0}
+#journeySection .day-header{position:relative;display:flex;justify-content:center;align-items:center;text-align:center;min-height:75px;padding:0 110px;margin:0 0 13px}
+#journeySection .day-header>div{width:100%}
+#journeySection .day-header h2{margin:0 auto;text-align:center}
+#journeySection .day-header #journeyNext{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+@media(max-width:650px){#journeySection .day-header{padding:0;flex-direction:column;gap:12px}#journeySection .day-header #journeyNext{position:static;transform:none}}
 #journeySection .day-rail h3{
   font-family:Georgia,"Times New Roman",serif;
   font-size:1.38rem;
