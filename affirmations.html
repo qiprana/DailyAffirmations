@@ -69,6 +69,11 @@ main{max-width:1450px;padding:22px 24px 55px}
 .core-cards-section .card p{font-size:.87rem;line-height:1.55}
 @media(max-width:1050px){.practice-layout{grid-template-columns:1fr}.practice-panel{max-width:none}.core-cards-section .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.site-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.brand{flex-shrink:0}.site-nav a{white-space:nowrap}.foundation{display:block}.foundation .journey-actions{margin-top:13px}.document-boundary{padding:13px}.practice-panel{padding:17px 12px}.action-row{grid-template-columns:1fr 1fr}.action-row button:first-child{grid-column:1/-1}.core-cards-section .grid-2{grid-template-columns:1fr}.hero{padding:29px 10px}.section{padding:7px}}
+/* Preserve the source HTML player exactly; legacy core playback controls remain hidden for existing script compatibility. */
+.core-overall-section .practice-layout{display:none}
+.experience-embed{width:100%;min-width:0;margin:0 auto}
+.experience-embed iframe{display:block;width:100%;height:min(80vh,850px);min-height:570px;border:0;border-radius:18px;background:#fffaf5}
+@media(max-width:700px){.experience-embed iframe{height:80vh;min-height:530px;border-radius:12px}}
 </style>
 <style id="unified-practice-styles">
 body .site-nav{justify-content:center;gap:8px;padding:12px 14px;background:rgba(246,238,230,.96)}
@@ -118,6 +123,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <div class="journey-actions"><a class="secondary-btn" href="custom-affirmations.html">Explore Custom Affirmations</a></div></section>
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Daily Morning Affirmations</h2>
 <p class="document-invitation">I start my day with the following affirmations. I do this before I get out of bed.</p>
+<div class="experience-embed" aria-label="Original Affirmations Experience player"><iframe src="affirmations-experience.html" title="Affirmations Experience — original interactive practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager"></iframe></div>
 <div class="practice-layout"><div class="video-wrap"><video id="coreAllVideo" playsinline preload="metadata" controls poster="videos/posters/core_continuous_clean_v2.jpg?v=df270a9" src="videos/core_continuous_clean_v2.mp4?v=df270a9" aria-label="Continuous Core Affirmations with synchronized spoken words"></video><p class="video-note">The complete continuous Core recording with synchronized words and its original background music.</p></div>
 <aside class="practice-panel" aria-label="Daily practice player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div>
 <div class="action-row"><button id="coreAllPlay" type="button">▶ Begin Practice</button><button id="coreAllStop" type="button" disabled>■ Stop</button><button id="coreFullScreen" type="button">⛶ Full Screen</button></div>
