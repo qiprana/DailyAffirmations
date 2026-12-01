@@ -15,6 +15,7 @@
   }
   const selector = $("customAffirmation");
   const repeat = $("customRepeat");
+  const voice = $("customVoice");
   const play = $("customPlay");
   const stop = $("customStop");
   const title = $("customStageTitle");
@@ -36,7 +37,7 @@
 
   function state(text) { status.textContent = text; }
   function updateButtons() {
-    play.textContent = !active ? "▶ Begin Practice" : paused ? "▶ Resume" : "Ⅱ Pause";
+    play.textContent = !active ? "▶ Begin Practice" : voice.value === "read" ? "→ Next repetition" : paused ? "▶ Resume" : "Ⅱ Pause";
     stop.disabled = !active;
   }
   function view(item, label) {
@@ -117,7 +118,7 @@
     state("Practice complete. You can begin again whenever you like.");
   }
   function startPlayback() {
-    if (!usableSpeech) {
+    if (voice.value !== "read" && !usableSpeech) {
       state("Voice playback is unavailable in this browser. You can still read the affirmation above.");
       return;
     }
@@ -131,10 +132,30 @@
     paused = false;
     progress.style.width = "0%";
     updateButtons();
-    speakNext(session);
+    if (voice.value === "read") {
+      view(sequence[0], "Custom Affirmation " + (pool.indexOf(sequence[0]) + 8) + " · Read silently");
+      state("Read at your own pace, then choose Next repetition.");
+    } else {
+      speakNext(session);
+    }
+  }
+  function advanceReading() {
+    if (!active) return;
+    index++;
+    if (index >= sequence.length) { index = 0; completed++; }
+    if (target !== Infinity) {
+      const total = target * sequence.length;
+      const done = completed * sequence.length + index;
+      progress.style.width = (100 * Math.min(done / total, 1)) + "%";
+      if (completed >= target) { finish(); return; }
+    }
+    const item = sequence[index];
+    view(item, "Custom Affirmation " + (pool.indexOf(item) + 8) + " · Read silently");
+    state("Read at your own pace, then choose Next repetition.");
   }
   play.addEventListener("click", function () {
     if (!active) { startPlayback(); return; }
+    if (voice.value === "read") { advanceReading(); return; }
     if (paused) {
       paused = false;
       if (usableSpeech) synth.resume();
@@ -150,6 +171,12 @@
   selector.addEventListener("change", stopPlayback);
   repeat.addEventListener("change", function () {
     if (active) stopPlayback();
+  });
+  voice.addEventListener("change", function () {
+    if (active) stopPlayback();
+    play.disabled = voice.value === "speech" && !usableSpeech;
+    preview();
+    if (play.disabled) state("Device voice is unavailable. Select Read silently to practice.");
   });
   pool.forEach(function (item, i) {
     const option = document.createElement("option");
@@ -205,10 +232,9 @@
     if (location.hash !== "#custom" && active) stopPlayback();
   });
   if (!usableSpeech) {
-    play.disabled = true;
-    state("Audio is unavailable in this browser; the text remains available to read.");
-  } else {
-    preview();
+    voice.value = "read";
+    state("Device voice unavailable; read the affirmations at your own pace.");
   }
+  preview();
   updateButtons();
 })();
