@@ -11,17 +11,19 @@
 <style>
 /* Home page styled to match Connect: gentle hero, centered introduction,
    ivory content panels, plum serif headings and restrained gold details. */
-.home-content{max-width:900px;margin:0 auto}
+.home-content{max-width:1180px;margin:0 auto}
+.home-content.home-preamble{max-width:1060px}
 .home-content>.intro{max-width:735px;margin:0 auto 24px;text-align:center;font:400 1.09rem/1.7 Georgia,"Times New Roman",serif;color:#756571}
-.home-panel{max-width:760px;margin:0 auto;padding:30px 36px;border:1px solid #e5d5c7;border-radius:22px;background:#fffaf5;color:#533d50}
+.home-panel{max-width:1100px;margin:0 auto;padding:30px clamp(22px,3vw,42px);border:1px solid #e5d5c7;border-radius:22px;background:#fffaf5;color:#533d50}
+.home-preamble .home-panel{max-width:980px}
 .home-eyebrow{margin:0 0 10px;color:#aa8237;font:600 .77rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
 .home-panel h2{margin:0 0 13px;color:#5d4056;font:italic 500 clamp(1.5rem,3vw,2rem)/1.2 Georgia,"Times New Roman",serif}
-.home-panel>p,.home-panel .home-option p{color:#6c5868;font:400 1.03rem/1.7 Georgia,"Times New Roman",serif}
+.home-panel>p,.home-panel .home-option p{color:#6c5868;font:400 1rem/1.62 Georgia,"Times New Roman",serif}
 .home-panel .home-panel-intro{margin:0 0 20px}
 .home-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.home-option{display:flex;flex-direction:column;gap:7px;min-width:0;padding:22px;border:1px solid #eadacd;border-radius:17px;background:#fffdf9}
+.home-option{display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(18px,2vw,27px);border:1px solid #eadacd;border-radius:17px;background:#fffdf9}
 .home-option:nth-child(2){background:#fbf4f6}
-.home-option h3{margin:0;color:#62435d;font:italic 600 1.28rem/1.3 Georgia,"Times New Roman",serif}
+.home-option h3{margin:0;color:#62435d;font:italic 600 1.22rem/1.3 Georgia,"Times New Roman",serif}
 .home-option .home-option-subtitle{margin:0;color:#a27b35;font:600 .91rem/1.4 Georgia,"Times New Roman",serif}
 .home-option p{margin:0 0 6px;flex:1}
 .home-option .home-link{display:inline-flex;align-items:center;align-self:flex-start;justify-content:center;margin-top:auto;padding:10px 15px;border:1px solid #bca0b0;border-radius:999px;color:#684a64;background:#fffaf5;text-decoration:none;font:600 .93rem/1.2 Georgia,"Times New Roman",serif}
@@ -63,7 +65,6 @@
 </div>
 </section>
 <section class="section home-content" aria-labelledby="home-choose-title">
-<p class="intro">Begin with a moment of gratitude and intention. Explore the Core Affirmations or shape a personal practice around what matters to you.</p>
 <div class="home-panel">
 <p class="home-eyebrow">Inner Divine · Daily practice</p>
 <h2 id="home-choose-title">Choose Your Practice</h2>
