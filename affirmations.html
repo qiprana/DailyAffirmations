@@ -130,7 +130,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 .journey-unified .journey-legacy-player{display:none!important}
 .core-afterword{margin-top:22px;padding:18px 20px;border-top:1px solid #e4d4c8}
 @media(max-width:700px){.journey-original-player .experience-embed iframe{height:65vh;min-height:460px}}
-</style><link rel="stylesheet" href="innerdivine-nav.css?v=20261202-six-links">
+</style><link rel="stylesheet" href="innerdivine-nav.css?v=20261202-consistent-v3">
 <style id="affirmation-tabs-option1">
 /* Affirmation practice sections: elegant gold underline, not filled pill buttons. */
 #affirmationTabs.mode-switch{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:clamp(20px,3vw,42px);border:0;border-bottom:1px solid #e5d8cd;border-radius:0;background:#fffaf5;box-shadow:0 6px 12px rgba(85,60,76,.09);margin:5px 0 24px;padding:0 12px 2px;position:sticky;top:72px;z-index:39;isolation:isolate}
@@ -561,13 +561,13 @@ function mode(name,replaceHash=true){const current=['core','journey','custom','p
 $('journeyMode').addEventListener('click',()=>mode('journey'));
 $('coreMode').addEventListener('click',()=>mode('core'));
 $('customMode').addEventListener('click',()=>mode('custom'));
-$('personalizeMode').addEventListener('click',()=>mode('personalize'));
+$('personalizeMode').addEventListener('click',()=>{window.location.assign('custom-affirmations.html');});
 $('journeyNext').addEventListener('click',()=>{if(day<30){day++;render();}});
 $('journeyComplete').addEventListener('click',()=>{if(state.completed[day])delete state.completed[day];else{const dt=new Date();state.completed[day]=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}save();render();});
 $('journeyReset').addEventListener('click',()=>{if(confirm('Reset your 30-day journey and completion progress?')){state={completed:{},reflections:{},selectedDay:1,sequence:sequenceDefault()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
 $('journeyShuffle').addEventListener('click',()=>{if(confirm('Reshuffle your 30 days? Existing completion and reflection history will be reset.')){state={completed:{},reflections:{},selectedDay:1,sequence:shuffle()};day=1;journeys.splice(0,30,...state.sequence.map((i,j)=>({day:j+1,...AFFIRMATION_POOL[i]})));render();}});
-window.addEventListener('hashchange',()=>mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':location.hash==='#personalize'?'personalize':'core',false));
-render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':location.hash==='#personalize'?'personalize':'core',false);
+window.addEventListener('hashchange',()=>{if(location.hash==='#personalize'){window.location.replace('custom-affirmations.html');return;}mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':'core',false);});
+if(location.hash==='#personalize'){window.location.replace('custom-affirmations.html');}else{render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'custom':'core',false);}
 })();
 </script><script id="innerdivine-player-fullscreen">
 (function(){
