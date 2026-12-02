@@ -470,8 +470,9 @@ body .site-nav .brand{margin-right:auto;border:0}
 <div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
 <div class="personalized-items" data-pa-items></div>
 <details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a copy to keep or transfer your affirmations. Importing a backup adds its entries without removing existing ones.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download backup</button><label>Import backup <input type="file" data-pa-restore accept=".json,application/json"></label></div>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
 </details>
 </section>
 </section>
@@ -617,4 +618,4 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
   document.addEventListener('fullscreenchange',sync);
   document.addEventListener('webkitfullscreenchange',sync);
 })();
-</script><script src="personalized-affirmations-library.js?v=20261202a" defer></script><script src="custom-practice-player.js?v=20261201-custom1" defer></script></body></html>
+</script><script src="personalized-affirmations-pdf.js?v=20261202a" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script src="custom-practice-player.js?v=20261201-custom1" defer></script></body></html>
