@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="innerdivine-theme.css?v=20261201b"><link rel="stylesheet" href="innerdivine-nav.css?v=20261202-consistent-v3">
 <link rel="stylesheet" href="custom-affirmations-readable.css?v=20261201-underline2">
 
-</head><body>
+<link rel="stylesheet" href="personalized-affirmations-library.css?v=20261202a"></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
@@ -106,6 +106,23 @@
 
 <p class="practice-note"><strong>The emphasis is on participation.</strong> The affirmation points toward how you can think, respond, practice, communicate, care for yourself, or take the next useful step—not only toward the result you hope to receive.</p>
 </section>
-</main>
+<section class="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
+<h2 id="personalized-library-title">My Personalized Affirmations</h2>
+<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
+<form class="personalized-entry-form" data-pa-form>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+</form>
+<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
+<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a copy to keep or transfer your affirmations. Importing a backup adds its entries without removing existing ones.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download backup</button><label>Import backup <input type="file" data-pa-restore accept=".json,application/json"></label></div>
+</details>
+</section></main>
 <footer class="footer">Inner Divine • Personalized Affirmations</footer>
-</body></html>
+<script src="personalized-affirmations-library.js?v=20261202a" defer></script></body></html>
