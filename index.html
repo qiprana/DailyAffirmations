@@ -44,6 +44,16 @@
 }
 @media(min-width:681px) and (max-width:950px){.home-options{grid-template-columns:1fr 1fr}} 
 .home-option{min-height:260px}.home-option p{font-size:1.06rem;line-height:1.6}.home-option .home-link{width:100%;font-size:1.12rem}.home-panel-intro{font-size:1.15rem!important}
+
+.home-personalize .home-panel{background:linear-gradient(115deg,#fffaf5,#fbf2f3)}
+.home-personalize h2{font-size:clamp(1.8rem,3vw,2.45rem)}
+.home-personalize .personalize-intro{font:400 1.1rem/1.6 Georgia,"Times New Roman",serif;color:#6c5868;max-width:780px;margin:0 0 18px}
+.home-personalize .personalize-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.home-personalize .personalize-step{padding:17px;border:1px solid #e6d7cb;background:#fffdf9;border-radius:15px;color:#60465b;font:400 1rem/1.5 Georgia,"Times New Roman",serif}
+.home-personalize .personalize-step strong{display:block;margin-bottom:6px;font-size:1.12rem;color:#5d4056}
+.home-personalize .personalize-link{display:inline-flex;align-items:center;justify-content:center;padding:14px 23px;border-radius:999px;background:#76536d;color:#fff;text-decoration:none;font:600 1.1rem/1.3 Georgia,"Times New Roman",serif}
+.home-personalize .personalize-link:hover{background:#5c3c56}
+@media(max-width:700px){.home-personalize .personalize-steps{grid-template-columns:1fr}.home-personalize .personalize-link{width:100%}}
 </style>
 </head>
 <body>
@@ -52,8 +62,7 @@
 <a href="index.html" class="active" aria-current="page">Home</a>
 <a href="about.html">About</a>
 <a href="why-affirmations.html">Why Affirmations?</a>
-<a href="affirmations.html">Universal Affirmations</a>
-<a href="custom-affirmations.html">Custom Affirmations</a>
+<a href="affirmations.html#core">Affirmations</a>
 <a href="connect.html">Connect</a>
 </nav>
 <header class="hero"><p class="eyebrow">Inner Divine</p><h1>A Practice of Inner Connection</h1><p class="theme-line">Connecting inward, living with intention</p><p class="subtitle">A daily practice of gratitude, love, awareness, and connection</p><p class="creator">Created by Surinder Batra</p></header>
@@ -69,6 +78,19 @@
 <article class="home-option"><h3>30-Day Journey</h3><p class="home-option-subtitle">A day-by-day practice</p><p>Choose today's affirmation and track your journey.</p><a class="home-link" href="affirmations.html#journey">Continue Journey →</a></article>
 <article class="home-option"><h3>Custom Affirmations</h3><p class="home-option-subtitle">For your present needs</p><p>Choose affirmations for specific situations, relationships, or qualities you wish to nurture.</p><a class="home-link" href="affirmations.html#custom">Begin Practice →</a></article>
 </div></div><div class="home-next-links"><a href="about.html">About Inner Divine</a><a href="why-affirmations.html">Why Affirmations?</a><a href="connect.html">Connect with Surinder ji</a></div>
+</section>
+<section class="section home-content home-personalize" aria-labelledby="personalize-title">
+<div class="home-panel">
+<p class="home-eyebrow">Make it your own</p>
+<h2 id="personalize-title">Personalize Your Affirmation</h2>
+<p class="personalize-intro">Bring a situation from your own life into the practice. Reflect on what would help, then shape a meaningful affirmation around the quality or action you want to nurture.</p>
+<div class="personalize-steps">
+<div class="personalize-step"><strong>1 · Your situation</strong>What would you like to address?</div>
+<div class="personalize-step"><strong>2 · Your intention</strong>What quality or action would help?</div>
+<div class="personalize-step"><strong>3 · Your affirmation</strong>Express that intention with gratitude.</div>
+</div>
+<a class="personalize-link" href="custom-affirmations.html#custom-how">Learn to Personalize →</a>
+</div>
 </section>
 </main>
 <footer class="footer">Inner Divine • Welcome</footer>
