@@ -132,11 +132,12 @@
   function makePdf(jpegs, payload) {
     if (!jpegs.length) throw new Error("No PDF pages");
     const objects = [];
-    objects[1] = [ascii("<< /Type /Catalog /Pages 2 0 R >>")];
+    objects[1] = [ascii("<< /Type /Catalog /Pages 2 0 R /InnerDivineBackup 3 0 R >>")];
     const kidIds = [];
     for (let i = 0; i < jpegs.length; i++) kidIds.push(6 + 3 * i);
     objects[2] = [ascii("<< /Type /Pages /Kids [" + kidIds.map(function (x) { return x + " 0 R"; }).join(" ") + "] /Count " + kidIds.length + " >>")];
-    objects[3] = [ascii("<< /Title (InnerDivine Personal Affirmations) /Producer (InnerDivine Browser Backup) /Keywords (" + PREFIX + payload + ") >>")];
+    const storedBackup = ascii(PREFIX + payload);
+    objects[3] = [ascii("<< /Type /InnerDivineBackup /Length " + storedBackup.length + " >>\nstream\n"), storedBackup, ascii("\nendstream")];
     for (let i = 0; i < jpegs.length; i++) {
       const imgId = 4 + 3 * i, contentId = imgId + 1, pageId = imgId + 2;
       const jpeg = jpegs[i];
@@ -170,7 +171,7 @@
       xref += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
     }
     add(ascii(xref));
-    add(ascii("trailer\n<< /Size " + objects.length + " /Root 1 0 R /Info 3 0 R >>\nstartxref\n" + xrefPosition + "\n%%EOF\n"));
+    add(ascii("trailer\n<< /Size " + objects.length + " /Root 1 0 R >>\nstartxref\n" + xrefPosition + "\n%%EOF\n"));
     return new Blob(parts, { type: "application/pdf" });
   }
 
@@ -187,13 +188,13 @@
     if (bytes.length < 8 || String.fromCharCode(...bytes.subarray(0, 5)) !== "%PDF-") {
       throw new Error("Not a PDF");
     }
-    const marker = ascii("/Keywords (" + PREFIX);
+    const marker = ascii(PREFIX);
     const start = findBytes(bytes, marker);
     if (start < 0) throw new Error("Not an InnerDivine backup PDF");
     const from = start + marker.length;
     let to = from;
     const limit = Math.min(bytes.length, from + 8 * 1024 * 1024);
-    while (to < limit && bytes[to] !== 41) to++;
+    while (to < limit && bytes[to] !== 10 && bytes[to] !== 13) to++;
     if (to >= limit) throw new Error("Invalid backup metadata");
     let base64 = "";
     for (let i = from; i < to; i++) {
