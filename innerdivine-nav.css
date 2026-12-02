@@ -132,3 +132,13 @@ body .site-nav>a:focus-visible{
     text-align:center;
   }
 }
+/* Six-link navigation: retain branding and show all links at every width. */
+@media(min-width:1041px){
+ body .site-nav{gap:clamp(8px,1vw,15px);padding-inline:clamp(14px,1.8vw,32px)}
+ body .site-nav>a.brand{margin-right:auto;min-width:240px}
+ body .site-nav>a:not(.brand){font-size:clamp(.86rem,.92vw,1rem);padding-inline:5px}
+}
+@media(min-width:701px) and (max-width:1200px){
+ body .site-nav{justify-content:center;gap:6px 14px}
+ body .site-nav>a.brand{flex-basis:100%;justify-content:center;margin:0 0 3px}
+}
