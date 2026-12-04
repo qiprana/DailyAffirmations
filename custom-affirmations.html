@@ -79,7 +79,7 @@
 
 <p class="practice-note"><strong>The emphasis is on participation.</strong> The affirmation points toward how you can think, respond, practice, communicate, care for yourself, or take the next useful step—not only toward the result you hope to receive.</p>
 </section>
-<section class="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
+<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
 <h2 id="personalized-library-title">My Personalized Affirmations</h2>
 <p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
 <form class="personalized-entry-form" data-pa-form>
@@ -99,4 +99,24 @@
 </details>
 </section></main>
 <footer class="footer">Inner Divine • Personalized Affirmations</footer>
-<script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script></body></html>
+<script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script id="innerdivine-import-personalized-draft">
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.location.hash!=='#personalized-library')return;
+  const key='innerdivine.personalizedDraft.v1';
+  let draft;
+  try {draft=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){return}
+  if(!draft||typeof draft.text!=='string'||!draft.text.trim())return;
+  const root=document.querySelector('#personalized-library');
+  const editor=root&&root.querySelector('[data-pa-text]');
+  const title=root&&root.querySelector('[data-pa-title]');
+  if(!editor)return;
+  if(editor.value.trim()&&!window.confirm('Replace the current unsaved affirmation draft with the draft from Daily Practice?'))return;
+  editor.value=draft.text.slice(0,10000);
+  if(title&&!title.value.trim()&&typeof draft.title==='string')title.value=draft.title.slice(0,180);
+  try{sessionStorage.removeItem(key)}catch(e){}
+  const feedback=root.querySelector('[data-pa-feedback]');
+  if(feedback)feedback.textContent='Your draft is ready. Review it and choose Add affirmation if you wish to save it.';
+  editor.focus();
+  editor.scrollIntoView({block:'center',behavior:'smooth'});
+});
+</script></body></html>
