@@ -475,6 +475,16 @@ body .site-nav .brand{margin-right:auto;border:0}
 #personalizeSection .pa-helper-btn:focus-visible,#personalizeSection .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
 @media(max-width:900px){#personalizeSection .pa-helper-grid{grid-template-columns:1fr}#personalizeSection .pa-helper-grid small{min-height:0}#personalizeSection .pa-writing-helper{padding:19px}}
 </style><style id="affirmations-meaning-style">
+/* Keep explanation cards compact when closed; expanding one uses its own full row.
+   Prevent the two-column grid from stretching an unrelated, collapsed card. */
+.core-cards-section .grid-2,
+#customSection .grid-2{align-items:start}
+.core-cards-section .grid-2>.card,
+#customSection .grid-2>.card{min-height:0;align-self:start}
+.core-cards-section .grid-2>.card:has(>.core-meaning[open]),
+#customSection .grid-2>.card:has(>.core-meaning[open]){grid-column:1 / -1}
+.core-meaning{scroll-margin-top:105px}
+
 /* Short, optional explanations for all 17 affirmations; leave the original text and players untouched. */
 .core-meaning{box-sizing:border-box;width:100%;margin:13px 0 0;padding:0;border-top:1px solid #e8d7cd;color:#594356;text-align:left}
 .core-meaning summary{cursor:pointer;padding:13px 2px 7px;color:#74516d;font:600 .98rem/1.45 Georgia,"Times New Roman",serif}
@@ -1003,5 +1013,40 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTransferredDraft);
  else restoreTransferredDraft();
+})();
+</script><script id="affirmation-meaning-scroll-restore">
+/* Keep the same reading position on open, and return to the previous place on collapse.
+   Works with click, Enter, and Space because all activate the native summary element. */
+(function(){
+  'use strict';
+  const positions=new WeakMap();
+  const frame=window.requestAnimationFrame.bind(window);
+  const moveTo=function(y){
+    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  };
+  document.addEventListener('click',function(event){
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    const summary=target.closest('.core-meaning > summary');
+    if(!summary)return;
+    const details=summary.parentElement;
+    if(!details)return;
+    if(!details.open){
+      const firstTop=summary.getBoundingClientRect().top;
+      positions.set(details,window.scrollY);
+      frame(function(){frame(function(){
+        if(!details.open||!details.isConnected)return;
+        const shift=summary.getBoundingClientRect().top-firstTop;
+        if(Math.abs(shift)>2)moveTo(window.scrollY+shift);
+      });});
+    }else{
+      const beforeOpen=positions.get(details);
+      frame(function(){frame(function(){
+        if(details.open||!details.isConnected)return;
+        if(typeof beforeOpen==='number')moveTo(beforeOpen);
+        else summary.scrollIntoView({behavior:'instant',block:'start'});
+      });});
+    }
+  });
 })();
 </script></body></html>
