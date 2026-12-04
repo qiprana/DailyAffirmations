@@ -536,12 +536,42 @@ body .site-nav .brand{margin-right:auto;border:0}
 <label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
 </div>
 <div class="pa-context-next">
-<p>These three notes are optional. You can include them with an affirmation you save on the separate Personalize Affirmations page.</p>
+<p>These three notes are optional. You can include them with an affirmation you save below.</p>
 <button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
 <p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
 </div>
 </section>
 
+
+
+<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
+<h2 id="personalized-library-title">My Personalized Affirmations</h2>
+<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
+<form class="personalized-entry-form" data-pa-form>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<details class="pa-context-details" data-pa-context>
+<summary>Optional notes to save with this affirmation</summary>
+<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
+<div class="pa-context-inputs">
+<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
+<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
+<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
+</div>
+</details>
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+</form>
+<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
+<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
+</details>
+</section>
 
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
@@ -674,30 +704,67 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
  if(!root)return;
  const input=id=>document.getElementById(id);
  const feedback=input('pa-helper-feedback');
- function forward(exampleText){
-  const data={
-   situation:input('pa-helper-situation').value.trim(),
-   intention:input('pa-helper-quality').value.trim(),
-   action:input('pa-helper-action').value.trim(),
-   text:(exampleText||'').trim()
-  };
-  try{
-   sessionStorage.setItem('innerdivine.personalizedDraft.v1',JSON.stringify(data));
-   window.location.assign('custom-affirmations.html#personalized-library');
-  }catch(error){
-   feedback.textContent='Unable to transfer these notes in this browser. Please copy what you want to keep and open the Personalize Affirmations page.';
-  }
+ const library=root.querySelector('#personalized-library');
+ const draftKey='innerdivine.personalizedDraft.v1';
+ function fillEditor(data){
+   if(!library||!data||typeof data!=='object')return false;
+   const fields={
+     text:library.querySelector('[data-pa-text]'),
+     situation:library.querySelector('[data-pa-situation]'),
+     intention:library.querySelector('[data-pa-intention]'),
+     action:library.querySelector('[data-pa-action]')
+   };
+   if(!fields.text)return false;
+   const incoming={};
+   Object.keys(fields).forEach(function(name){
+     if(typeof data[name]==='string')incoming[name]=data[name].trim().slice(0,name==='text'?10000:3000);
+   });
+   if(!incoming.intention&&typeof data.quality==='string')incoming.intention=data.quality.trim().slice(0,3000);
+   const clash=Object.keys(incoming).some(function(name){
+     return incoming[name]&&fields[name].value.trim()&&fields[name].value.trim()!==incoming[name];
+   });
+   if(clash&&!window.confirm('Replace your current unsaved affirmation details with these notes?'))return false;
+   Object.keys(incoming).forEach(function(name){if(incoming[name])fields[name].value=incoming[name];});
+   const context=library.querySelector('[data-pa-context]');
+   if(context&&['situation','intention','action'].some(function(name){return !!incoming[name];}))context.open=true;
+   const status=library.querySelector('[data-pa-feedback]');
+   if(status)status.textContent='Your notes are ready. Write or review your affirmation, then choose Add affirmation to save it.';
+   library.scrollIntoView({behavior:'smooth',block:'start'});
+   fields.text.focus({preventScroll:true});
+   return true;
  }
- input('pa-helper-continue').addEventListener('click',function(){forward('')});
+ function forward(exampleText){
+   const data={
+     situation:input('pa-helper-situation').value.trim(),
+     intention:input('pa-helper-quality').value.trim(),
+     action:input('pa-helper-action').value.trim(),
+     text:(exampleText||'').trim()
+   };
+   if(fillEditor(data))feedback.textContent='Your notes are ready in My Personalized Affirmations below.';
+ }
+ input('pa-helper-continue').addEventListener('click',function(){forward('');});
  root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
-  const paragraph=card.querySelector('p');
-  if(!paragraph)return;
-  const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
-  if(!example)return;
-  const button=document.createElement('button');
-  button.type='button';button.className='pa-template-use';button.textContent='Use as a starting point';
-  button.addEventListener('click',function(){forward(example)});
-  card.appendChild(button);
+   const paragraph=card.querySelector('p');
+   if(!paragraph)return;
+   const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
+   if(!example)return;
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='pa-template-use';
+   button.textContent='Use as a starting point';
+   button.addEventListener('click',function(){forward(example);});
+   card.appendChild(button);
  });
+ function restoreTransferredDraft(){
+   if(location.hash!=='#personalize')return;
+   try{
+     const raw=sessionStorage.getItem(draftKey);
+     if(!raw)return;
+     const data=JSON.parse(raw);
+     if(fillEditor(data))sessionStorage.removeItem(draftKey);
+   }catch(error){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTransferredDraft);
+ else restoreTransferredDraft();
 })();
 </script></body></html>
