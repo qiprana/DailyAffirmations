@@ -458,6 +458,25 @@ body .site-nav .brand{margin-right:auto;border:0}
  #journeySection .affirmation-words{min-height:170px;padding:29px 20px;margin:10px auto 19px}
  #journeySection .day-bottom{flex-direction:column;text-align:center}
 }
+</style><style id="innerdivine-pa-helper-css">
+#personalizeSection .pa-writing-helper{max-width:1120px;margin:22px auto 30px;padding:clamp(20px,3.1vw,37px);border:1px solid #e5d3c8;border-radius:23px;background:#fffaf5;color:#593f52;box-shadow:0 4px 15px rgba(75,48,64,.04)}
+#personalizeSection .pa-writing-helper .page-kicker{font:700 .77rem/1.4 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#a48244;margin:0 0 7px}
+#personalizeSection .pa-writing-helper h2{font:italic 500 clamp(1.55rem,3vw,2.15rem)/1.22 Georgia,serif;color:#5f4157;margin:4px 0 10px}
+#personalizeSection .pa-helper-intro{max-width:890px;font:400 1.04rem/1.63 Georgia,serif;color:#75606d;margin:0 0 17px}
+#personalizeSection .pa-helper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0}
+#personalizeSection .pa-helper-grid>label{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px;border:1px solid #e7d8ce;border-radius:15px;background:#fffdf9;color:#674b5c}
+#personalizeSection .pa-helper-grid strong{font:600 1.07rem/1.3 Georgia,serif}
+#personalizeSection .pa-helper-grid small{font:400 .87rem/1.45 Georgia,serif;color:#84717b;min-height:2.7em}
+#personalizeSection .pa-writing-helper input,#personalizeSection .pa-writing-helper textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #d9c6cf;border-radius:10px;background:#fff;color:#52394d;padding:11px 13px;min-height:46px;font:400 1rem/1.48 Georgia,serif;resize:vertical}
+#personalizeSection .pa-helper-btn{display:inline-block;min-height:43px;padding:10px 18px;border:1px solid #79576e;border-radius:50px;background:#76536d;color:#fff;font:600 .95rem/1.45 Georgia,serif;cursor:pointer}
+#personalizeSection .pa-helper-btn-secondary{background:#fffdf9;color:#6f5066}
+#personalizeSection .pa-helper-draft{margin:22px 0 0;padding:18px 20px;border-left:3px solid #c39e61;border-radius:0 12px 12px 0;background:#f7f0eb}
+#personalizeSection .pa-helper-draft label{display:block;font:600 1.09rem/1.4 Georgia,serif;margin:0 0 10px}
+#personalizeSection .pa-helper-draft p{margin:9px 0 15px;color:#816e7a;font-size:.88rem;line-height:1.48}
+#personalizeSection .pa-helper-feedback{min-height:1.2em!important;margin:10px 0 0!important;color:#53745e!important}
+#personalizeSection .pa-template-use{margin-top:11px;border:1px solid #c7a77b;border-radius:100px;background:#fff9f0;color:#624a5d;padding:9px 13px;font:600 .88rem Georgia,serif;cursor:pointer}
+#personalizeSection .pa-helper-btn:focus-visible,#personalizeSection .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
+@media(max-width:900px){#personalizeSection .pa-helper-grid{grid-template-columns:1fr}#personalizeSection .pa-helper-grid small{min-height:0}#personalizeSection .pa-writing-helper{padding:19px}}
 </style></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
@@ -478,25 +497,6 @@ body .site-nav .brand{margin-right:auto;border:0}
 <p class="key-idea-text">Start with your situation, identify the inner quality or helpful action you want to nurture, and express that intention through gratitude.</p>
 <a class="personalized-guide-link" href="custom-affirmations.html#custom-how">Read the how-to guide →</a>
 </div>
-<section class="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
-<h2 id="personalized-library-title">My Personalized Affirmations</h2>
-<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
-<form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-</section>
 <div class="custom-page personalized-examples" id="personalizedExamples" aria-label="Personalized affirmation examples">
 <section class="section" id="custom-examples">
 <p class="page-kicker">Examples</p>
@@ -528,6 +528,45 @@ body .site-nav .brand{margin-right:auto;border:0}
 
 
 </div>
+
+<section class="pa-writing-helper" id="paWritingHelper" aria-labelledby="pa-writing-title">
+<p class="page-kicker">Make it your own</p>
+<h2 id="pa-writing-title">Create your own affirmation</h2>
+<p class="pa-helper-intro">Use the examples above for inspiration, then name a quality you would like to nurture and a small action that could support it. This is a starting point, not a prescribed affirmation.</p>
+<div class="pa-helper-grid">
+<label for="pa-helper-situation"><strong>1 · My situation</strong><small>What am I experiencing? This stays in your writing space.</small><textarea id="pa-helper-situation" rows="2" placeholder="Something I am working through…"></textarea></label>
+<label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
+<label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
+</div>
+<button type="button" id="pa-helper-create" class="pa-helper-btn">Help me find the words</button>
+<div class="pa-helper-draft">
+<label for="pa-helper-draft">My affirmation draft</label>
+<textarea id="pa-helper-draft" rows="3" placeholder="Create a starting draft, or write your own words here."></textarea>
+<p>Edit anything so the affirmation feels right to you. Saving is always your choice.</p>
+<button type="button" id="pa-helper-use" class="pa-helper-btn pa-helper-btn-secondary">Use this in My Personalized Affirmations</button>
+<p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
+<h2 id="personalized-library-title">My Personalized Affirmations</h2>
+<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
+<form class="personalized-entry-form" data-pa-form>
+<label for="personalized-title">Title (optional)</label>
+<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
+<label for="personalized-text">Your affirmation</label>
+<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
+</form>
+<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
+<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
+<div class="personalized-items" data-pa-items></div>
+<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
+<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
+<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
+<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
+</details>
+</section>
+
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
 <section class="section core-overall-section"><div class="document-boundary"><div class="document-om">ॐ</div><h2>Universal Affirmations</h2>
@@ -652,4 +691,53 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
   document.addEventListener('fullscreenchange',sync);
   document.addEventListener('webkitfullscreenchange',sync);
 })();
-</script><script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script></body></html>
+</script><script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script id="innerdivine-pa-helper-js">
+(function(){
+ 'use strict';
+ const root=document.getElementById('personalizeSection');
+ if(!root)return;
+ const byId=id=>document.getElementById(id);
+ const quality=byId('pa-helper-quality');
+ const action=byId('pa-helper-action');
+ const draft=byId('pa-helper-draft');
+ const status=byId('pa-helper-feedback');
+ function prepare(text){
+   const library=root.querySelector('[data-personalized-library]');
+   const editor=library&&library.querySelector('[data-pa-text]');
+   if(!editor){status.textContent='The saved affirmations editor is unavailable.';return}
+   if(editor.value.trim()&&editor.value.trim()!==text.trim()&&!window.confirm('Replace the current unsaved text in your affirmations editor?'))return;
+   editor.value=text.trim();
+   const title=library.querySelector('[data-pa-title]');
+   if(title&&!title.value.trim()&&quality.value.trim())title.value=quality.value.trim();
+   status.textContent='Your draft is ready below. Review it, then choose Add affirmation to save it.';
+   editor.focus();editor.scrollIntoView({behavior:'smooth',block:'center'})
+ }
+ byId('pa-helper-create').addEventListener('click',function(){
+   const q=quality.value.trim().replace(/[.!?]+$/,'');
+   const rawAction=action.value.trim().replace(/[.!?]+$/,'');
+   const a=rawAction.replace(/^to\s+/i,'');
+   if(!q&&!a){status.textContent='Start by adding a quality or a small action you would like to nurture.';quality.focus();return}
+   let t='';
+   if(q&&a)t='I am grateful for growing in '+q+' as I '+a+'.';
+   else if(q)t='I am grateful for nurturing '+q+' in my thoughts, words, and actions.';
+   else t='I am grateful for the awareness and willingness to '+a+'.';
+   draft.value=t;
+   status.textContent='A starting draft is ready. Adjust it to express what you truly mean.';
+   draft.focus()
+ });
+ byId('pa-helper-use').addEventListener('click',function(){
+   if(!draft.value.trim()){status.textContent='Create a draft or write your own words first.';draft.focus();return}
+   prepare(draft.value)
+ });
+ root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
+   const paragraph=card.querySelector('p');
+   if(!paragraph)return;
+   const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
+   if(!example)return;
+   const button=document.createElement('button');
+   button.type='button';button.className='pa-template-use';button.textContent='Use as a starting point';
+   button.addEventListener('click',function(){draft.value=example;status.textContent='Example copied into your draft. You can adapt it before saving.';draft.scrollIntoView({behavior:'smooth',block:'center'});draft.focus()});
+   card.appendChild(button)
+ })
+})();
+</script></body></html>
