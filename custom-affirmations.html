@@ -87,6 +87,15 @@
 <input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
 <label for="personalized-text">Your affirmation</label>
 <textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
+<details class="pa-context-details" data-pa-context>
+<summary>Optional notes to save with this affirmation</summary>
+<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
+<div class="pa-context-inputs">
+<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
+<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
+<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
+</div>
+</details>
 <div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
 </form>
 <p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
@@ -103,20 +112,36 @@
 document.addEventListener('DOMContentLoaded',function(){
   if(window.location.hash!=='#personalized-library')return;
   const key='innerdivine.personalizedDraft.v1';
-  let draft;
-  try {draft=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){return}
-  if(!draft||typeof draft.text!=='string'||!draft.text.trim())return;
+  let data;
+  try{data=JSON.parse(sessionStorage.getItem(key)||'null')}catch(error){return}
+  if(!data||typeof data!=='object')return;
   const root=document.querySelector('#personalized-library');
-  const editor=root&&root.querySelector('[data-pa-text]');
-  const title=root&&root.querySelector('[data-pa-title]');
-  if(!editor)return;
-  if(editor.value.trim()&&!window.confirm('Replace the current unsaved affirmation draft with the draft from Daily Practice?'))return;
-  editor.value=draft.text.slice(0,10000);
-  if(title&&!title.value.trim()&&typeof draft.title==='string')title.value=draft.title.slice(0,180);
-  try{sessionStorage.removeItem(key)}catch(e){}
+  if(!root)return;
+  const fields={
+   text:root.querySelector('[data-pa-text]'),
+   title:root.querySelector('[data-pa-title]'),
+   situation:root.querySelector('[data-pa-situation]'),
+   intention:root.querySelector('[data-pa-intention]'),
+   action:root.querySelector('[data-pa-action]')
+  };
+  if(!fields.text)return;
+  const incoming={};
+  Object.keys(fields).forEach(function(name){
+   if(typeof data[name]==='string')incoming[name]=data[name].slice(0,name==='text'?10000:3000);
+  });
+  if(!incoming.intention&&typeof data.quality==='string')incoming.intention=data.quality.slice(0,3000);
+  const clash=Object.keys(incoming).some(function(key){return fields[key]&&incoming[key].trim()&&fields[key].value.trim()&&fields[key].value.trim()!==incoming[key].trim()});
+  if(clash&&!window.confirm('Replace the current unsaved form values with the information from Daily Practice?'))return;
+  Object.keys(incoming).forEach(function(key){
+   if(fields[key]&&incoming[key].trim())fields[key].value=incoming[key];
+  });
+  const context=root.querySelector('[data-pa-context]');
+  if(context&&['situation','intention','action'].some(function(k){return incoming[k]&&incoming[k].trim()}))context.open=true;
+  try{sessionStorage.removeItem(key)}catch(error){}
   const feedback=root.querySelector('[data-pa-feedback]');
-  if(feedback)feedback.textContent='Your draft is ready. Review it and choose Add affirmation if you wish to save it.';
-  editor.focus();
-  editor.scrollIntoView({block:'center',behavior:'smooth'});
+  if(feedback)feedback.textContent='Your information is ready. Write or review your affirmation, then choose Add affirmation to save it along with any optional notes.';
+  if(incoming.text&&incoming.text.trim())fields.text.focus();
+  else if(fields.text)fields.text.focus();
+  fields.text.scrollIntoView({block:'center',behavior:'smooth'});
 });
 </script></body></html>
