@@ -437,7 +437,28 @@ body .site-nav .brand{margin-right:auto;border:0}
 @media(max-width:900px){#affirmationTabs.mode-switch{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}}
 @media(max-width:450px){#affirmationTabs.mode-switch>button{font-size:.9rem;padding:11px 4px 9px}}
 </style><link rel="stylesheet" href="personalized-affirmations-library.css?v=20261202a">
-<link rel="stylesheet" href="custom-affirmations-readable.css?v=20261201-underline2"></head><body>
+<link rel="stylesheet" href="custom-affirmations-readable.css?v=20261201-underline2">
+<style id="journey-centered-reading-v2">
+/* 30-day text-only reading experience. Preserve day navigation and completion tracking. */
+#journeySection .day-content{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:440px;padding:clamp(22px,3vw,42px);background:linear-gradient(135deg,#fff7ef,#fffdf9 48%,#f9f1f5);border:1px solid #e5d2c9;border-radius:22px}
+#journeySection .document-om{margin:0 auto 14px}
+#journeySection .day-header{width:100%;max-width:900px;margin:0 auto 20px;position:relative;display:flex;align-items:center;justify-content:center;min-height:88px;text-align:center;padding:0 130px}
+#journeySection .day-header>div{width:100%}
+#journeySection .day-header h2{font-size:clamp(1.75rem,3vw,2.45rem);font-style:italic;line-height:1.25;margin:5px 0 0}
+#journeySection .day-header #journeyNext{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+#journeySection .affirmation-words{box-sizing:border-box;width:100%;max-width:850px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px auto 22px;padding:clamp(27px,4vw,54px) clamp(22px,5vw,68px);text-align:center;border:1px solid #e7d5c6;border-top:3px solid #c39b57;border-left:1px solid #e7d5c6;border-radius:19px;background:#fffaf5;box-shadow:0 7px 20px rgba(88,60,75,.06)}
+#journeySection .affirmation-words strong{display:block;font:italic 500 clamp(.98rem,1.6vw,1.1rem)/1.3 Georgia,serif;color:#ac8344;margin:0 0 15px}
+#journeySection .affirmation-words p{width:100%;max-width:720px;margin:0;font:400 clamp(1.23rem,2.3vw,1.68rem)/1.76 Georgia,"Times New Roman",serif;color:#51394f;overflow-wrap:break-word}
+#journeySection .day-bottom{width:100%;max-width:850px;display:flex;align-items:center;justify-content:center;gap:14px;margin:8px auto 0}
+#journeySection .day-bottom .day-count{color:#866f7d}
+@media(max-width:720px){
+ #journeySection .day-content{min-height:0;padding:20px 14px}
+ #journeySection .day-header{min-height:0;padding:0;display:flex;flex-direction:column;gap:12px}
+ #journeySection .day-header #journeyNext{position:static;transform:none}
+ #journeySection .affirmation-words{min-height:170px;padding:29px 20px;margin:10px auto 19px}
+ #journeySection .day-bottom{flex-direction:column;text-align:center}
+}
+</style></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
@@ -448,7 +469,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 <a href="connect.html">Connect</a>
 </nav>
 <header class="hero affirmations-hero"><p class="eyebrow">Inner Divine</p><h1>Daily Practice</h1><p class="theme-line">Connecting to My Higher Self</p><p class="subtitle">A space to nurture awareness, gratitude, loving thoughts, and purposeful actions through reflection and daily practice.</p></header>
-<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Universal Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button><button id="personalizeMode" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Affirmations</button></div><section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div class="journey-original-player"><div class="experience-player-shell" id="journeyPlayerShell"><button type="button" class="player-fullscreen" data-target="journeyPlayerShell" aria-label="Open 30-day player in full screen" title="Full screen">⛶</button><div class="experience-embed" aria-label="Original affirmation practice player"><iframe id="journeyExperience" src="affirmations-experience.html" title="Original affirmation practice player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="journey-player-help">This is the original Core practice player. The selected day changes your reading and completion tracking; player audio remains the Core practice until individual-day playback is connected.</p></div><div class="practice-layout journey-legacy-player" hidden><div class="video-wrap"><video id="journeyVideo" playsinline preload="metadata" controls aria-label="Daily affirmation video"></video><div id="journeyMissing" class="missing-video" hidden>Video is not available for this affirmation yet. The words are shown below.</div><p class="video-note" id="journeyVideoNote"></p></div><aside class="practice-panel" aria-label="30-day affirmation player"><div class="panel-head"><span class="panel-lotus" aria-hidden="true">❀</span><div><h3>Practice Player</h3><p>Listen, repeat, and make it a daily practice.</p></div></div><div class="action-row"><button id="journeyPlay" type="button">▶ Begin Practice</button><button id="journeyStop" type="button" disabled>■ Stop</button><button id="journeyFull" type="button">⛶ Full Screen</button></div><div class="player-controls"><label for="journeyRepeat">Repeat affirmation</label><select id="journeyRepeat"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="loop">Loop continuously</option></select></div><details class="player-settings"><summary>⚙ Practice Settings</summary><div class="settings-body"><div class="setting-label"><label for="journeySilence"><span>Silence between repetitions: <output id="journeySilenceValue">0 seconds</output></span></label><div class="slider-line"><input id="journeySilence" type="range" min="0" max="20" step="1" value="0"></div></div><div class="setting-label"><label for="journeyVolume"><span>Playback volume: <output id="journeyVolumeValue">100%</output></span></label><div class="slider-line"><input id="journeyVolume" type="range" min="0" max="100" value="100"></div></div></div></details><p class="play-status" id="journeyStatus" role="status" aria-live="polite">Ready for your daily practice.</p></aside></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
+<main><div class="mode-switch" id="affirmationTabs" role="tablist" aria-label="Choose affirmation practice"><button id="coreMode" type="button" role="tab" aria-selected="true" aria-controls="coreSection">Universal Affirmations</button><button id="journeyMode" type="button" role="tab" aria-selected="false" aria-controls="journeySection">30-Day Journey</button><button id="customMode" type="button" role="tab" aria-selected="false" aria-controls="customSection">Custom Affirmations</button><button id="personalizeMode" type="button" role="tab" aria-selected="false" aria-controls="personalizeSection">Personalize Affirmations</button></div><section class="journey-unified" id="journeySection" role="tabpanel" aria-labelledby="journeyMode" hidden><aside class="day-rail"><h3>30-Day Journey</h3><div class="day-count" id="journeyCount"></div><div class="day-progress"><div id="journeyProgress"></div></div><div class="day-grid" id="journeyDayGrid"></div><div class="day-rail-controls"><button id="journeyShuffle" type="button">Reshuffle</button><button id="journeyReset" type="button">Reset</button></div></aside><div class="day-content"><div class="document-om" aria-hidden="true">ॐ</div><div class="day-header"><div><p id="journeyDayLabel">Day 1 of 30</p><h2 id="journeyDayTitle">Divine Alignment</h2></div><button id="journeyNext" type="button">Next Day →</button></div><div class="affirmation-words"><strong>Words for today</strong><p id="journeyWords"></p></div><div class="day-bottom"><button id="journeyComplete" type="button">Mark today complete</button><span class="day-count">Progress is saved in this browser</span></div></div></section>
 <section id="personalizeSection" class="section" role="tabpanel" aria-labelledby="personalizeMode" hidden>
 <div class="document-boundary personalized-key-idea">
 <div class="document-om" aria-hidden="true">ॐ</div>
@@ -572,9 +593,9 @@ volume.addEventListener('input',()=>{video.volume=Number(volume.value)/100;$(pre
 full.addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}else if(video.requestFullscreen){video.requestFullscreen().catch(()=>say('Full Screen is unavailable.'));}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen();}});
 return {reset,video};
 }
-const core=player('core'),journey=player('journey');
+const core=player('core');
 function render(){
- const d=journeys[day-1];state.selectedDay=day;save();journey.reset();
+ const d=journeys[day-1];state.selectedDay=day;save();
  $('journeyDayLabel').textContent='Day '+day+' of 30 · '+d.sourceTitle;
  $('journeyDayTitle').textContent=d.title;$('journeyWords').textContent=d.affirmation;
  $('journeyComplete').textContent=state.completed[day]?'Completed ✓ (click to undo)':'Mark today complete';
@@ -584,12 +605,9 @@ function render(){
  $('journeyProgress').style.width=(count/30*100)+'%';
  const grid=$('journeyDayGrid');grid.replaceChildren();
  journeys.forEach((x,i)=>{const button=document.createElement('button');button.type='button';button.className=state.completed[i+1]?'done':'';button.setAttribute('aria-current',String(day===i+1));const number=document.createElement('span');number.className='day-no';number.textContent=String(i+1);const title=document.createElement('span');title.textContent=x.title;button.append(number,title);button.onclick=()=>{day=i+1;render();};grid.append(button);});
- const hasVideo=Boolean(d.video);
- journey.video.hidden=!hasVideo;$('journeyMissing').hidden=hasVideo;$('journeyVideoNote').textContent=hasVideo?'Original affirmation video with spoken words and music.':'This affirmation currently has text only.';
- $('journeyPlay').disabled=!hasVideo;$('journeyFull').disabled=!hasVideo;
- if(hasVideo){journey.video.poster=d.coreIndex?'videos/posters/core_'+String(d.coreIndex).padStart(2,'0')+'.jpg':'';journey.video.src=d.video;journey.video.load();}else{journey.video.removeAttribute('src');journey.video.removeAttribute('poster');journey.video.load();}
+
 }
-function mode(name,replaceHash=true){const current=['core','journey','custom','personalize'].includes(name)?name:'core';core.reset();journey.reset();['core','journey','custom','personalize'].forEach(key=>{$(key+'Section').hidden=current!==key;$(key+'Mode').setAttribute('aria-selected',String(current===key));});if(replaceHash){history.replaceState(null,'',location.pathname+'#'+current);}}
+function mode(name,replaceHash=true){const current=['core','journey','custom','personalize'].includes(name)?name:'core';core.reset();['core','journey','custom','personalize'].forEach(key=>{$(key+'Section').hidden=current!==key;$(key+'Mode').setAttribute('aria-selected',String(current===key));});if(replaceHash){history.replaceState(null,'',location.pathname+'#'+current);}}
 $('journeyMode').addEventListener('click',()=>mode('journey'));
 $('coreMode').addEventListener('click',()=>mode('core'));
 $('customMode').addEventListener('click',()=>mode('custom'));
