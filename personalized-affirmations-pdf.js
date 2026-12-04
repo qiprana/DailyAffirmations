@@ -123,6 +123,18 @@
       wrappedLines(entry.text, 12, false).forEach(function (line) {
         drawLine(line, 12, "#513f4f", false, 19);
       });
+      [
+        ["My situation", entry.situation],
+        ["My intention", entry.intention],
+        ["Meaningful action", entry.action]
+      ].forEach(function (pair) {
+        if (typeof pair[1] !== "string" || !pair[1].trim()) return;
+        y += 7;
+        drawLine(pair[0], 10, "#986b42", true, 17);
+        wrappedLines(pair[1], 11, false).forEach(function (line) {
+          drawLine(line, 11, "#604d5c", false, 17);
+        });
+      });
       y += 20;
     });
     pageEnd();
