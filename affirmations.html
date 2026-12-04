@@ -475,14 +475,12 @@ body .site-nav .brand{margin-right:auto;border:0}
 #personalizeSection .pa-helper-btn:focus-visible,#personalizeSection .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
 @media(max-width:900px){#personalizeSection .pa-helper-grid{grid-template-columns:1fr}#personalizeSection .pa-helper-grid small{min-height:0}#personalizeSection .pa-writing-helper{padding:19px}}
 </style><style id="affirmations-meaning-style">
-/* Keep explanation cards compact when closed; expanding one uses its own full row.
-   Prevent the two-column grid from stretching an unrelated, collapsed card. */
+/* Keep every card in its own grid cell while its explanation opens.
+   Other cards stay compact without stretching to match its height. */
 .core-cards-section .grid-2,
 #customSection .grid-2{align-items:start}
 .core-cards-section .grid-2>.card,
 #customSection .grid-2>.card{min-height:0;align-self:start}
-.core-cards-section .grid-2>.card:has(>.core-meaning[open]),
-#customSection .grid-2>.card:has(>.core-meaning[open]){grid-column:1 / -1}
 .core-meaning{scroll-margin-top:105px}
 
 /* Short, optional explanations for all 17 affirmations; leave the original text and players untouched. */
@@ -500,10 +498,9 @@ body .site-nav .brand{margin-right:auto;border:0}
 #journeyMeaning[hidden]{display:none}
 #journeyMeaning .core-meaning{margin-top:0;padding:0 14px 8px;border:1px solid #e7d5c6;border-radius:13px;background:#fffaf5}
 #journeyMeaning .core-meaning summary{padding:13px 3px}
-/* Personalized examples use the same expandable explanations without stretching other cards. */
+/* Personalized examples also expand inside the original card and column. */
 #personalizedExamples .template-grid{align-items:start}
 #personalizedExamples .template-grid>.template-card{align-self:start;min-height:0}
-#personalizedExamples .template-grid>.template-card:has(>.core-meaning[open]){grid-column:1 / -1}
 #personalizedExamples .template-card>.core-meaning{margin:10px 0 17px}
 #personalizedExamples .template-card>.core-meaning .core-meaning-plain{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #personalizedExamples .template-card>.core-meaning summary{padding:11px 2px 8px}
