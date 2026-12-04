@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="innerdivine-theme.css?v=20261201b"><link rel="stylesheet" href="innerdivine-nav.css?v=20261202-font-restored">
 <link rel="stylesheet" href="custom-affirmations-readable.css?v=20261201-underline2">
 
-<link rel="stylesheet" href="personalized-affirmations-library.css?v=20261202a"></head><body>
+</head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>INNER DIVINE</strong><small>Connecting to My Higher Self</small></span></a>
 <a href="index.html">Home</a>
@@ -79,69 +79,10 @@
 
 <p class="practice-note"><strong>The emphasis is on participation.</strong> The affirmation points toward how you can think, respond, practice, communicate, care for yourself, or take the next useful step—not only toward the result you hope to receive.</p>
 </section>
-<section class="personalized-library" id="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
-<h2 id="personalized-library-title">My Personalized Affirmations</h2>
-<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
-<form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<details class="pa-context-details" data-pa-context>
-<summary>Optional notes to save with this affirmation</summary>
-<p class="pa-context-explainer">You can keep your situation, intention, and meaningful action with this affirmation. Leave any field blank if it does not apply.</p>
-<div class="pa-context-inputs">
-<label for="personalized-situation">My situation <textarea id="personalized-situation" data-pa-situation rows="2" maxlength="3000" placeholder="What am I experiencing? (optional)"></textarea></label>
-<label for="personalized-intention">My intention <textarea id="personalized-intention" data-pa-intention rows="2" maxlength="3000" placeholder="What quality do I want to nurture? (optional)"></textarea></label>
-<label for="personalized-action">A meaningful action <textarea id="personalized-action" data-pa-action rows="2" maxlength="3000" placeholder="What could I practice or do? (optional)"></textarea></label>
-</div>
-</details>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-</section></main>
+<p class="practice-note">Ready to create or revisit your affirmations? Open <a href="affirmations.html#personalize">My Personalized Affirmations in Daily Practice</a> to write, save, edit, and back up your affirmations.</p></main>
 <footer class="footer">Inner Divine • Personalized Affirmations</footer>
-<script src="personalized-affirmations-pdf.js?v=20261202b" defer></script><script src="personalized-affirmations-library.js?v=20261202b" defer></script><script id="innerdivine-import-personalized-draft">
-document.addEventListener('DOMContentLoaded',function(){
-  if(window.location.hash!=='#personalized-library')return;
-  const key='innerdivine.personalizedDraft.v1';
-  let data;
-  try{data=JSON.parse(sessionStorage.getItem(key)||'null')}catch(error){return}
-  if(!data||typeof data!=='object')return;
-  const root=document.querySelector('#personalized-library');
-  if(!root)return;
-  const fields={
-   text:root.querySelector('[data-pa-text]'),
-   title:root.querySelector('[data-pa-title]'),
-   situation:root.querySelector('[data-pa-situation]'),
-   intention:root.querySelector('[data-pa-intention]'),
-   action:root.querySelector('[data-pa-action]')
-  };
-  if(!fields.text)return;
-  const incoming={};
-  Object.keys(fields).forEach(function(name){
-   if(typeof data[name]==='string')incoming[name]=data[name].slice(0,name==='text'?10000:3000);
-  });
-  if(!incoming.intention&&typeof data.quality==='string')incoming.intention=data.quality.slice(0,3000);
-  const clash=Object.keys(incoming).some(function(key){return fields[key]&&incoming[key].trim()&&fields[key].value.trim()&&fields[key].value.trim()!==incoming[key].trim()});
-  if(clash&&!window.confirm('Replace the current unsaved form values with the information from Daily Practice?'))return;
-  Object.keys(incoming).forEach(function(key){
-   if(fields[key]&&incoming[key].trim())fields[key].value=incoming[key];
-  });
-  const context=root.querySelector('[data-pa-context]');
-  if(context&&['situation','intention','action'].some(function(k){return incoming[k]&&incoming[k].trim()}))context.open=true;
-  try{sessionStorage.removeItem(key)}catch(error){}
-  const feedback=root.querySelector('[data-pa-feedback]');
-  if(feedback)feedback.textContent='Your information is ready. Write or review your affirmation, then choose Add affirmation to save it along with any optional notes.';
-  if(incoming.text&&incoming.text.trim())fields.text.focus();
-  else if(fields.text)fields.text.focus();
-  fields.text.scrollIntoView({block:'center',behavior:'smooth'});
-});
+<script id="innerdivine-library-moved">
+if (window.location.hash === '#personalized-library') {
+  window.location.replace('affirmations.html#personalize');
+}
 </script></body></html>
