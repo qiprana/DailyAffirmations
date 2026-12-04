@@ -12,12 +12,16 @@
     if (!value || typeof value !== "object" || typeof value.text !== "string") return null;
     const text = value.text.trim();
     if (!text) return null;
-    return {
+    const entry = {
       id: typeof value.id === "string" && value.id ? value.id : newId(),
       title: typeof value.title === "string" ? value.title.trim() : "",
       text,
       createdAt: typeof value.createdAt === "string" ? value.createdAt : new Date().toISOString()
     };
+    ["situation", "intention", "action"].forEach(function (field) {
+      if (typeof value[field] === "string" && value[field].trim()) entry[field] = value[field].trim().slice(0, 3000);
+    });
+    return entry;
   }
   function readEntries() {
     try {
@@ -43,6 +47,10 @@
     const form = root.querySelector("[data-pa-form]");
     const titleInput = root.querySelector("[data-pa-title]");
     const textInput = root.querySelector("[data-pa-text]");
+    const situationInput = root.querySelector("[data-pa-situation]");
+    const intentionInput = root.querySelector("[data-pa-intention]");
+    const actionInput = root.querySelector("[data-pa-action]");
+    const contextDetails = root.querySelector("[data-pa-context]");
     const saveButton = root.querySelector("[data-pa-save]");
     const cancelButton = root.querySelector("[data-pa-cancel]");
     const list = root.querySelector("[data-pa-items]");
@@ -51,9 +59,18 @@
     const downloadButton = root.querySelector("[data-pa-download]");
     const jsonDownloadButton = root.querySelector("[data-pa-download-json]");
     const restoreInput = root.querySelector("[data-pa-restore]");
-    if (![form, titleInput, textInput, saveButton, cancelButton, list, count, feedback, downloadButton, restoreInput].every(Boolean)) return;
+    if (![form, titleInput, textInput, situationInput, intentionInput, actionInput, saveButton, cancelButton, list, count, feedback, downloadButton, restoreInput].every(Boolean)) return;
 
     let editingId = null;
+    const optionalContext = function () {
+      const fields = { situation: situationInput, intention: intentionInput, action: actionInput };
+      const notes = {};
+      Object.keys(fields).forEach(function (name) {
+        const value = fields[name].value.trim();
+        if (value) notes[name] = value.slice(0, 3000);
+      });
+      return notes;
+    };
     function status(message, error) {
       feedback.textContent = message || "";
       feedback.dataset.error = error ? "true" : "false";
@@ -61,6 +78,7 @@
     function clearEditor() {
       editingId = null;
       form.reset();
+      if (contextDetails) contextDetails.open = false;
       saveButton.textContent = "Add affirmation";
       cancelButton.hidden = true;
     }
@@ -90,6 +108,28 @@
         heading.textContent = entry.title || "Affirmation " + (entries.length - index);
         const text = document.createElement("p");
         text.textContent = entry.text;
+        const optionalFields = [
+          ["My situation", entry.situation],
+          ["My intention", entry.intention],
+          ["Meaningful action", entry.action]
+        ].filter(function (pair) { return !!pair[1]; });
+        const notes = document.createElement("details");
+        notes.className = "pa-saved-context";
+        if (optionalFields.length) {
+          const summary = document.createElement("summary");
+          summary.textContent = "View my situation, intention & action";
+          notes.appendChild(summary);
+          optionalFields.forEach(function (pair) {
+            const row = document.createElement("div");
+            row.className = "pa-saved-context-row";
+            const key = document.createElement("strong");
+            key.textContent = pair[0];
+            const value = document.createElement("p");
+            value.textContent = pair[1];
+            row.append(key, value);
+            notes.appendChild(row);
+          });
+        }
         const actions = document.createElement("div");
         actions.className = "personalized-item-actions";
         const edit = document.createElement("button");
@@ -100,6 +140,10 @@
           editingId = entry.id;
           titleInput.value = entry.title;
           textInput.value = entry.text;
+          situationInput.value = entry.situation || "";
+          intentionInput.value = entry.intention || "";
+          actionInput.value = entry.action || "";
+          if (contextDetails) contextDetails.open = !!(entry.situation || entry.intention || entry.action);
           saveButton.textContent = "Save changes";
           cancelButton.hidden = false;
           form.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -122,7 +166,9 @@
           status("Affirmation deleted from this browser.", false);
         });
         actions.append(edit, remove);
-        article.append(heading, text, actions);
+        article.append(heading, text);
+        if (optionalFields.length) article.appendChild(notes);
+        article.appendChild(actions);
         list.appendChild(article);
       });
     }
@@ -139,15 +185,21 @@
         status("Browser storage is unavailable. Your entry was not saved.", true);
         return;
       }
+      const context = optionalContext();
       if (editingId) {
         const index = current.findIndex(function (x) { return x.id === editingId; });
         if (index === -1) {
           status("This entry no longer exists. Cancel editing and try again.", true);
           return;
         }
-        current[index] = { ...current[index], title: titleInput.value.trim(), text };
+        const next = { ...current[index], title: titleInput.value.trim(), text };
+        ["situation", "intention", "action"].forEach(function (field) {
+          if (context[field]) next[field] = context[field];
+          else delete next[field];
+        });
+        current[index] = next;
       } else {
-        current.push({ id: newId(), title: titleInput.value.trim(), text, createdAt: new Date().toISOString() });
+        current.push({ id: newId(), title: titleInput.value.trim(), text, createdAt: new Date().toISOString(), ...context });
       }
       if (!saveEntries(current)) {
         status("Could not save. Browser storage may be blocked or full. Try downloading a backup.", true);
