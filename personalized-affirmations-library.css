@@ -36,4 +36,18 @@
 .personalized-library .personalized-backup p{font:400 .92rem/1.5 Georgia,"Times New Roman",serif;margin:8px 0 11px}
 .personalized-library .personalized-backup-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .personalized-library .personalized-backup input[type="file"]{width:min(100%,340px);font:400 .9rem/1.4 Georgia,"Times New Roman",serif}
+
+/* Optional context belongs to the saved affirmation, not a second draft editor. */
+.personalized-library .pa-context-details{margin:6px 0 13px;border:1px solid #e2d4ce;border-radius:14px;padding:14px 17px;background:#fffdf9}
+.personalized-library .pa-context-details summary{cursor:pointer;color:#694c62;font:600 1rem/1.45 Georgia,"Times New Roman",serif}
+.personalized-library .pa-context-explainer{margin:11px 0 15px;color:#806c79;font-size:.92rem;line-height:1.5}
+.personalized-library .pa-context-inputs{display:grid;grid-template-columns:1fr;gap:12px}
+.personalized-library .pa-context-inputs label{font-size:.94rem}
+.personalized-library .pa-context-inputs textarea{min-height:76px;margin-top:7px;font-size:.99rem}
+.personalized-library .pa-saved-context{border-top:1px solid #ecdfd8;border-bottom:1px solid #ecdfd8;padding:10px 0;margin:12px 0}
+.personalized-library .pa-saved-context summary{cursor:pointer;color:#77556b;font-size:.92rem;font-weight:600}
+.personalized-library .pa-saved-context-row{margin:13px 0}
+.personalized-library .pa-saved-context-row strong{display:block;color:#967044;font:600 .89rem Georgia,serif;margin-bottom:3px}
+.personalized-library .personalized-item .pa-saved-context-row p{margin:0;color:#665564;font-size:.98rem;line-height:1.55}
+
 @media(max-width:700px){.personalized-key-idea{padding:20px 13px}.personalized-library{padding:18px 14px}.personalized-library .personalized-saved-heading{align-items:flex-start}.personalized-library .personalized-item{padding:13px}}
