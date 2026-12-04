@@ -474,6 +474,7 @@ body .site-nav .brand{margin-right:auto;border:0}
 #personalizeSection .pa-helper-draft label{display:block;font:600 1.09rem/1.4 Georgia,serif;margin:0 0 10px}
 #personalizeSection .pa-helper-draft p{margin:9px 0 15px;color:#816e7a;font-size:.88rem;line-height:1.48}
 #personalizeSection .pa-helper-feedback{min-height:1.2em!important;margin:10px 0 0!important;color:#53745e!important}
+#personalizeSection .pa-context-next{margin:16px 0 0;padding:13px 0 0;border-top:1px solid #e6d5cc}#personalizeSection .pa-context-next>p:first-child{margin:0 0 14px;color:#806b79;line-height:1.55}
 #personalizeSection .pa-template-use{margin-top:11px;border:1px solid #c7a77b;border-radius:100px;background:#fff9f0;color:#624a5d;padding:9px 13px;font:600 .88rem Georgia,serif;cursor:pointer}
 #personalizeSection .pa-helper-btn:focus-visible,#personalizeSection .pa-template-use:focus-visible{outline:2px solid #b78d4f;outline-offset:3px}
 @media(max-width:900px){#personalizeSection .pa-helper-grid{grid-template-columns:1fr}#personalizeSection .pa-helper-grid small{min-height:0}#personalizeSection .pa-writing-helper{padding:19px}}
@@ -538,12 +539,9 @@ body .site-nav .brand{margin-right:auto;border:0}
 <label for="pa-helper-quality"><strong>2 · My intention</strong><small>What quality would I like to develop?</small><input id="pa-helper-quality" type="text" maxlength="220" placeholder="e.g. patience, confidence, understanding"></label>
 <label for="pa-helper-action"><strong>3 · A meaningful action</strong><small>What could I practice or do?</small><input id="pa-helper-action" type="text" maxlength="220" placeholder="e.g. listen before responding"></label>
 </div>
-<button type="button" id="pa-helper-create" class="pa-helper-btn">Help me find the words</button>
-<div class="pa-helper-draft">
-<label for="pa-helper-draft">My affirmation draft</label>
-<textarea id="pa-helper-draft" rows="3" placeholder="Create a starting draft, or write your own words here."></textarea>
-<p>Edit anything so the affirmation feels right to you. Your draft will open in the separate <a href="custom-affirmations.html#personalized-library">Personalize Affirmations</a> page, where you can decide whether to save it.</p>
-<button type="button" id="pa-helper-use" class="pa-helper-btn pa-helper-btn-secondary">Continue to save this affirmation</button>
+<div class="pa-context-next">
+<p>These three notes are optional. You can include them with an affirmation you save on the separate Personalize Affirmations page.</p>
+<button type="button" id="pa-helper-continue" class="pa-helper-btn">Continue to my affirmation</button>
 <p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
 </div>
 </section>
@@ -678,50 +676,32 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
  'use strict';
  const root=document.getElementById('personalizeSection');
  if(!root)return;
- const byId=id=>document.getElementById(id);
- const quality=byId('pa-helper-quality');
- const action=byId('pa-helper-action');
- const draft=byId('pa-helper-draft');
- const status=byId('pa-helper-feedback');
- function prepare(text){
-   const draftText=text.trim();
-   if(!draftText){status.textContent='Write or create a draft first.';return}
-   try {
-     sessionStorage.setItem('innerdivine.personalizedDraft.v1',JSON.stringify({
-       title:quality.value.trim(),
-       text:draftText
-     }));
-     window.location.assign('custom-affirmations.html#personalized-library');
-   }catch(e){
-     status.textContent='Unable to transfer your draft automatically. Please copy the text above and open the Personalize Affirmations page to save it.';
-   }
+ const input=id=>document.getElementById(id);
+ const feedback=input('pa-helper-feedback');
+ function forward(exampleText){
+  const data={
+   situation:input('pa-helper-situation').value.trim(),
+   intention:input('pa-helper-quality').value.trim(),
+   action:input('pa-helper-action').value.trim(),
+   text:(exampleText||'').trim()
+  };
+  try{
+   sessionStorage.setItem('innerdivine.personalizedDraft.v1',JSON.stringify(data));
+   window.location.assign('custom-affirmations.html#personalized-library');
+  }catch(error){
+   feedback.textContent='Unable to transfer these notes in this browser. Please copy what you want to keep and open the Personalize Affirmations page.';
+  }
  }
- byId('pa-helper-create').addEventListener('click',function(){
-   const q=quality.value.trim().replace(/[.!?]+$/,'');
-   const rawAction=action.value.trim().replace(/[.!?]+$/,'');
-   const a=rawAction.replace(/^to\s+/i,'');
-   if(!q&&!a){status.textContent='Start by adding a quality or a small action you would like to nurture.';quality.focus();return}
-   let t='';
-   if(q&&a)t='I am grateful for growing in '+q+' as I '+a+'.';
-   else if(q)t='I am grateful for nurturing '+q+' in my thoughts, words, and actions.';
-   else t='I am grateful for the awareness and willingness to '+a+'.';
-   draft.value=t;
-   status.textContent='A starting draft is ready. Adjust it to express what you truly mean.';
-   draft.focus()
- });
- byId('pa-helper-use').addEventListener('click',function(){
-   if(!draft.value.trim()){status.textContent='Create a draft or write your own words first.';draft.focus();return}
-   prepare(draft.value)
- });
+ input('pa-helper-continue').addEventListener('click',function(){forward('')});
  root.querySelectorAll('#personalizedExamples .template-card').forEach(function(card){
-   const paragraph=card.querySelector('p');
-   if(!paragraph)return;
-   const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
-   if(!example)return;
-   const button=document.createElement('button');
-   button.type='button';button.className='pa-template-use';button.textContent='Use as a starting point';
-   button.addEventListener('click',function(){draft.value=example;status.textContent='Example copied into your draft. You can adapt it before saving.';draft.scrollIntoView({behavior:'smooth',block:'center'});draft.focus()});
-   card.appendChild(button)
- })
+  const paragraph=card.querySelector('p');
+  if(!paragraph)return;
+  const example=paragraph.textContent.replace(/^For Self\s*/i,'').replace(/^[“”"']+|[“”"']+$/g,'').trim();
+  if(!example)return;
+  const button=document.createElement('button');
+  button.type='button';button.className='pa-template-use';button.textContent='Use as a starting point';
+  button.addEventListener('click',function(){forward(example)});
+  card.appendChild(button);
+ });
 })();
 </script></body></html>
