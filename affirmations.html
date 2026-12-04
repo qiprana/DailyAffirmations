@@ -542,30 +542,12 @@ body .site-nav .brand{margin-right:auto;border:0}
 <div class="pa-helper-draft">
 <label for="pa-helper-draft">My affirmation draft</label>
 <textarea id="pa-helper-draft" rows="3" placeholder="Create a starting draft, or write your own words here."></textarea>
-<p>Edit anything so the affirmation feels right to you. Saving is always your choice.</p>
-<button type="button" id="pa-helper-use" class="pa-helper-btn pa-helper-btn-secondary">Use this in My Personalized Affirmations</button>
+<p>Edit anything so the affirmation feels right to you. Your draft will open in the separate <a href="custom-affirmations.html#personalized-library">Personalize Affirmations</a> page, where you can decide whether to save it.</p>
+<button type="button" id="pa-helper-use" class="pa-helper-btn pa-helper-btn-secondary">Continue to save this affirmation</button>
 <p id="pa-helper-feedback" class="pa-helper-feedback" role="status" aria-live="polite"></p>
 </div>
 </section>
-<section class="personalized-library" data-personalized-library aria-labelledby="personalized-library-title">
-<h2 id="personalized-library-title">My Personalized Affirmations</h2>
-<p class="personalized-privacy"><strong>Stored in this browser only.</strong> Your affirmations stay on this device and browser; they are not uploaded or shared with InnerDivine. They will not automatically appear on other devices, and clearing browser/site data or using private browsing may erase them. You can download a backup below. Add as many as your browser's available storage permits.</p>
-<form class="personalized-entry-form" data-pa-form>
-<label for="personalized-title">Title (optional)</label>
-<input id="personalized-title" data-pa-title type="text" maxlength="180" placeholder="e.g., Patience and understanding" autocomplete="off">
-<label for="personalized-text">Your affirmation</label>
-<textarea id="personalized-text" data-pa-text required rows="4" placeholder="I am grateful for..." aria-required="true"></textarea>
-<div class="personalized-form-actions"><button type="submit" data-pa-save>Add affirmation</button><button type="button" data-pa-cancel hidden>Cancel editing</button></div>
-</form>
-<p class="personalized-feedback" data-pa-feedback role="status" aria-live="polite"></p>
-<div class="personalized-saved-heading"><h3>Saved Affirmations (<span data-pa-count>0</span>)</h3></div>
-<div class="personalized-items" data-pa-items></div>
-<details class="personalized-backup"><summary>Backup and restore affirmations</summary>
-<p>Download a readable PDF containing your affirmations. You can restore entries using the <strong>original PDF downloaded from InnerDivine</strong>. Ordinary or scanned PDFs cannot be imported. Restoring adds entries without deleting the ones already saved.</p>
-<div class="personalized-backup-actions"><button type="button" data-pa-download>Download PDF backup</button><label>Restore from PDF <input type="file" data-pa-restore accept=".pdf,application/pdf,.json,application/json"></label></div>
-<p><button type="button" data-pa-download-json>Download JSON backup (advanced)</button> · Existing InnerDivine JSON backups can still be imported through the same restore control.</p>
-</details>
-</section>
+
 
 </section>
 <div id="coreSection" role="tabpanel" aria-labelledby="coreMode">
@@ -702,15 +684,17 @@ render();mode(location.hash==='#journey'?'journey':location.hash==='#custom'?'cu
  const draft=byId('pa-helper-draft');
  const status=byId('pa-helper-feedback');
  function prepare(text){
-   const library=root.querySelector('[data-personalized-library]');
-   const editor=library&&library.querySelector('[data-pa-text]');
-   if(!editor){status.textContent='The saved affirmations editor is unavailable.';return}
-   if(editor.value.trim()&&editor.value.trim()!==text.trim()&&!window.confirm('Replace the current unsaved text in your affirmations editor?'))return;
-   editor.value=text.trim();
-   const title=library.querySelector('[data-pa-title]');
-   if(title&&!title.value.trim()&&quality.value.trim())title.value=quality.value.trim();
-   status.textContent='Your draft is ready below. Review it, then choose Add affirmation to save it.';
-   editor.focus();editor.scrollIntoView({behavior:'smooth',block:'center'})
+   const draftText=text.trim();
+   if(!draftText){status.textContent='Write or create a draft first.';return}
+   try {
+     sessionStorage.setItem('innerdivine.personalizedDraft.v1',JSON.stringify({
+       title:quality.value.trim(),
+       text:draftText
+     }));
+     window.location.assign('custom-affirmations.html#personalized-library');
+   }catch(e){
+     status.textContent='Unable to transfer your draft automatically. Please copy the text above and open the Personalize Affirmations page to save it.';
+   }
  }
  byId('pa-helper-create').addEventListener('click',function(){
    const q=quality.value.trim().replace(/[.!?]+$/,'');
